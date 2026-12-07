@@ -1,0 +1,2 @@
+site_id,site_name,loc_type_id,loc_type,dens_class_id,dens_class,retail_025mi,retail_05mi,mhi_1mi,mhi_3mi,employment_05mi,employment_1mi
+1,New Site,1,Street Retail,1,Urban,65,130,100331,105121,28387,50494
