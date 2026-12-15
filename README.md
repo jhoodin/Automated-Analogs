@@ -1,2 +1,246 @@
-# Automated-Analogs
-Use of machine learning to select similar store locations in order to predict store performance for a new site.
+# Automated Analogs
+
+Analog-based sales forecasting for retail sites, built on a weighted k-nearest-neighbors (KNN) model written from scratch in Python.
+
+In retail real estate, the **analog method** forecasts sales for a proposed site by finding the existing stores that look most like it and assuming the new site will perform like them. This project automates that process. For any site, it:
+
+1. Narrows the store base to comparable stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
+2. Standardizes three trade-area features (**retail density**, **median household income** and **employment**) so they are on the same scale.
+3. Finds the *k* closest stores using a **weighted Euclidean distance**, where the weights reflect how much each feature matters in that density class.
+4. Predicts sales as the average sales of those *k* analog stores.
+
+It also includes tools to measure accuracy, tune the weights and number of analogs, and plot a new site alongside its analogs in 3-D.
+
+> All data in this repository is **simulated**. No real store, sales or location data is included.
+
+---
+
+## Repository contents
+
+| File | Description |
+|---|---|
+| `automated_analogs.py` | `AutoAnalogs` class: candidate filtering, standardization, prediction, error reporting, new-site prediction and the 3-D analog chart. |
+| `knn.py` | Lightweight `KNN` regressor with a weighted Euclidean distance. Records the nearest neighbors and their distances so analogs can be reported. |
+| `knn_parameters.py` | Configuration: feature columns, axis labels, feature weights for each density class, and the default number of analogs (`K`). |
+| `main.py` | Example workflow: fit the model, evaluate it on the existing stores, and predict a new site. |
+| `tune_params.py` | Grid search over feature weights and analog count, with heatmaps and diagnostic plots. |
+| `store_simulation.py` | Generates a synthetic store dataset with known relationships between features and sales. |
+| `explore_data.ipynb` | Exploratory data analysis: box plots, correlation heatmaps and pair plots by density class and location type. |
+| `example_stores.csv` | Sample dataset of 80 simulated stores (20 in each location type × density class group). |
+
+---
+
+## How it works
+
+### Comparable-store segmentation
+
+Urban and suburban stores draw customers from very different trade-area sizes, so each density class uses its own feature definitions:
+
+| Feature | Urban (density class 1) | Suburban (density class 2) |
+|---|---|---|
+| Retail | Retail stores within 1/4 mile (`retail_025mi`) | Retail stores within 1/2 mile (`retail_05mi`) |
+| Income | Median household income within 1 mile (`mhi_1mi`) | Median household income within 3 miles (`mhi_3mi`) |
+| Employment | Employment within 1/2 mile (`employment_05mi`) | Employment within 1 mile (`employment_1mi`) |
+
+A site is only ever compared to stores with the same location type **and** density class.
+
+### Standardization
+
+Within the candidate pool, each feature is converted to a z-score using the pool's mean and population standard deviation. The site being predicted is scaled with the same values. Without this step, income (tens of thousands of dollars) would swamp retail counts (tens of stores) in the distance calculation.
+
+### Weighted distance
+
+The distance between a site *a* and a candidate store *b* is
+
+$$
+d(a, b) = \sqrt{\sum_{i=1}^{3} w_i \,(a_i - b_i)^2}
+$$
+
+A larger weight makes a feature count more when deciding which stores are "similar". Default weights live in `knn_parameters.py`:
+
+| | Retail | Income | Employment |
+|---|---|---|---|
+| Urban (`D1_W1`–`D1_W3`) | 0.4 | 0.3 | 0.4 |
+| Suburban (`D2_W1`–`D2_W3`) | 0.5 | 0.4 | 0.6 |
+
+The default number of analogs is `K = 3`.
+
+### Prediction
+
+The predicted sales figure is the simple (unweighted) mean of the *k* nearest analogs' sales.
+
+### Evaluation
+
+When predicting existing stores, each store is **excluded from its own candidate pool**. That makes the in-sample results behave like leave-one-out cross-validation, so the error statistics are an honest estimate of how the model would do on a site it has never seen.
+
+`show_error()` reports:
+
+- Mean squared error (MSE) and root mean squared error (RMSE)
+- R-squared
+- Baseline RMSE (always predicting the average store's sales) and the percent improvement over it
+- Mean and median absolute percent error (MAPE / MdAPE)
+
+---
+
+## Installation
+
+Requires Python 3.9+.
+
+```bash
+git clone https://github.com/jhoodin/automated-analogs.git
+cd automated-analogs
+pip install numpy pandas matplotlib seaborn tqdm
+```
+
+`seaborn` is only needed for the notebook, and `tqdm` only for `tune_params.py`.
+
+---
+
+## Usage
+
+### 1. Evaluate the model on existing stores
+
+```python
+import pandas as pd
+from automated_analogs import AutoAnalogs
+
+data = pd.read_csv('example_stores.csv')
+X = data.drop(columns='sales')
+y = data['sales']
+
+analog_engine = AutoAnalogs(X, y)
+analog_engine.fit()          # uses the defaults in knn_parameters.py
+analog_engine.predict(X)     # leave-one-out predictions for every store
+analog_engine.show_error()
+```
+
+Output with the default parameters on `example_stores.csv`:
+
+```
+Mean Square Error: 104,713,289,820
+Root Mean Square Error: 323,594
+R-squared: 0.508
+Baseline RMSE (predict the mean): 461,440
+Improvement from Baseline: 29.9%
+Mean Absolute Percent Error: 11.8%
+Median Absolute Percent Error: 10.1%
+```
+
+You can override any parameter in `fit()`:
+
+```python
+analog_engine.fit(d1w1=0.5, d1w2=0.3, d1w3=0.4,
+                  d2w1=0.5, d2w2=0.5, d2w3=0.6,
+                  analog_count=4)
+```
+
+### 2. Predict a new site
+
+```python
+analog_engine.predict_new_site('new_site1.csv')
+```
+
+This prints the predicted sales and opens a 3-D chart showing the new site (star), its analog stores (orange) and the other comparable stores (blue), each connected to the site by a dashed line.
+
+The new-site CSV must contain **exactly one row** with:
+
+- `site_name`
+- `loc_type_id` (1 = Street Retail, 2 = Shopping Center)
+- `dens_class_id` (1 = Urban, 2 = Suburban)
+- The three feature columns for that density class (see the table above)
+
+For example, an urban street-retail site:
+
+```csv
+site_name,loc_type_id,dens_class_id,retail_025mi,mhi_1mi,employment_05mi
+Main & 5th,1,1,48,72000,12500
+```
+
+It's simplest to include all six feature columns so the same file layout works for either density class.
+
+### 3. Run the full example
+
+```bash
+python main.py
+```
+
+### 4. Tune the weights and analog count
+
+```bash
+python tune_params.py
+```
+
+The script runs a grid search over:
+
+- **Analog count:** 1–5
+- **Each feature weight:** 0.2–0.7 in steps of 0.1
+
+Because each site is only compared with stores in its own density class, the urban and suburban weights don't affect each other's predictions. The script takes advantage of this by searching each class's weight grid separately (holding the other class at its defaults), which is much faster than searching every combination of all six weights together. For each analog count it then combines the two best weight sets and keeps the count with the lowest overall RMSE.
+
+It prints the best parameters and their error statistics, then shows:
+
+- **Heatmaps** of RMSE across retail and income weights for each density class, with employment fixed at its best value and the best cell starred
+- **RMSE vs. analog count**, compared with the predict-the-mean baseline
+- **Predicted vs. actual sales**, colored by density class
+
+To use the tuned values by default, copy them into `knn_parameters.py`.
+
+> Note: the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
+
+### 5. Generate simulated data
+
+```bash
+python store_simulation.py
+```
+
+This writes `simulated_stores.csv`. For each of the four location type × density class groups, the script:
+
+- Draws retail counts from a Poisson distribution, income from a normal distribution, and employment from a uniform distribution
+- Builds the larger-radius version of each measure from the smaller one, plus noise (or the reverse for suburban stores)
+- Creates sales from a weighted combination of the standardized features, scaled to a target mean and standard deviation, with multiplicative noise
+
+The random seed is fixed (`42`), so the output is reproducible. Edit `n`, the `B` coefficients or the noise level `FI` at the top of the file to change the data.
+
+### 6. Explore the data
+
+Open `explore_data.ipynb` in Jupyter. It includes:
+
+- Box plots of every feature and of sales, split by location type and density class
+- Correlation heatmaps of sales and the model features for each density class and location type
+- Pair plots (scatter, KDE and histograms) by location type
+
+---
+
+## Input data format
+
+The store file needs one row per store with these columns:
+
+| Column | Type | Description |
+|---|---|---|
+| `store_id` | int | Unique store identifier |
+| `store_name` | str | Display name (used for chart labels) |
+| `loc_type_id` | int | 1 = Street Retail, 2 = Shopping Center |
+| `loc_type` | str | Location type label |
+| `dens_class_id` | int | 1 = Urban, 2 = Suburban |
+| `dens_class` | str | Density class label |
+| `retail_025mi`, `retail_05mi` | int | Retail store counts within 1/4 and 1/2 mile |
+| `mhi_1mi`, `mhi_3mi` | float | Median household income within 1 and 3 miles |
+| `employment_05mi`, `employment_1mi` | int | Employment within 1/2 and 1 mile |
+| `sales` | float | Annual store sales (the target) |
+
+To use your own features or trade-area definitions, change the column names and labels in `knn_parameters.py`.
+
+---
+
+## Possible extensions
+
+- Distance-weighted averaging, so closer analogs count more than farther ones
+- Vectorized distance calculations for large store bases
+- More than two density classes or location types
+- Predicting a batch of new sites in one call
+
+---
+
+## Author
+
+**Joshua Hoodin** — [github.com/jhoodin](https://github.com/jhoodin)
