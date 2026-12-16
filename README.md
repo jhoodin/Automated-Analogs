@@ -55,7 +55,7 @@ Urban and suburban stores draw customers from different trade area extents. To r
 
 | Feature | Urban (density class 1) | Suburban (density class 2) |
 |---|---|---|
-| Retail | Retail stores within 1/4 mile (`retail_025mi`) | Retail stores within 1/2 mile (`retail_05mi`) |
+| Retail Density | Retail stores within 1/4 mile (`retail_025mi`) | Retail stores within 1/2 mile (`retail_05mi`) |
 | Income | Median household income within 1 mile (`mhi_1mi`) | Median household income within 3 miles (`mhi_3mi`) |
 | Employment | Employment within 1/2 mile (`employment_05mi`) | Employment within 1 mile (`employment_1mi`) |
 
