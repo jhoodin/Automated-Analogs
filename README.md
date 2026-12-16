@@ -6,17 +6,7 @@ Analog-based sales forecasting for retail sites, built on a weighted k-nearest-n
 
 * [Project Overview](#project-overview)
 * [How the Algorithm Works](#how-the-algorithm-works)
-  * [Store Segmentation](#store-segmentation)
-  * [Standardization](#standardization)
-  * [Weighted Distance](#weighted-distance)
-  * [Prediction](#prediction)
-  * [Evaluation](#evaluation)
 * [Usage](#usage)
-  * [Explore the Data](#explore-the-data)
-  * [Tune the Weights and Analog Count](#tune-the-weights-and-analog-count)
-  * [Evaluate the Model](#evaluate-the-model)
-  * [Predict a New Site](#predict-a-new-site)
-  * [Generate Simulated Data](#generate-simulated-data)
 * [Repository Contents](#repository-contents)
 * [Installation](#installation)
 * [Input Data Format](#input-data-format)
@@ -25,7 +15,7 @@ Analog-based sales forecasting for retail sites, built on a weighted k-nearest-n
 
 ## Project Overview
 
-In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that look most like it and assuming the new site will perform like them. Analog forecasting is old fashioned and simple, but effective. Over time, retail sales forecasting has moved towards more complex and opaque modeling (random forests, neural networks, agentic AI, etc.). However, for the deal-makers and executives involved in the strategic decision making process, simplicity and transparency are desirable. Therefore there is a demand for simple and intuitive sales models like analog forecasting to be run along side the more modern complex models. This project automates the process of analog forecasting. For any site, it:
+In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that look most like it and assuming the new site will perform like them. Analog forecasting is old fashioned and simple, but effective. Over time, retail sales forecasting has moved towards more complex and opaque model types (random forests, neural networks, agentic AI, etc.). But for the deal-makers and executives involved in the strategic decision making process, simplicity and transparency are desirable. Therefore there is a demand for simple and intuitive sales models like analog forecasting to be run along side the more modern models. This project automates the process of analog forecasting. For any site, it:
 
 1. Narrows the store base to comparable existing stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
 2. Standardizes three relevant features (in this case **retail density**, **median household income** and **employment**) so they are on the same scale.
