@@ -2,14 +2,16 @@
 
 Analog-based sales forecasting for retail sites, built on a weighted k-nearest-neighbors (KNN) model written from scratch in Python.
 
-In retail real estate, the **analog method** forecasts sales for a proposed site by finding the existing stores that look most like it and assuming the new site will perform like them. This project automates that process. For any site, it:
+In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that look most like it and assuming the new site will perform like them. This project automates that process. For any site, it:
 
 1. Narrows the store base to comparable stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
-2. Standardizes three trade-area features (**retail density**, **median household income** and **employment**) so they are on the same scale.
-3. Finds the *k* closest stores using a **weighted Euclidean distance**, where the weights reflect how much each feature matters in that density class.
+2. Standardizes three relevant features (in this case **retail density**, **median household income** and **employment**) so they are on the same scale.
+3. Finds the *k* most similar or 'closest' stores using a **weighted Euclidean distance**, where the weights reflect how much each feature matters in that density class.
 4. Predicts sales as the average sales of those *k* analog stores.
 
-It also includes tools to measure accuracy, tune the weights and number of analogs, and plot a new site alongside its analogs in 3-D.
+**Note:** The 'closest' stores are those that are most similar to the proposed site, not the stores that are geographically closest to the site.
+
+I have included the functionality to report accuracy, tune the feature weights and number of analogs, and plot a new site along with its analogs in three-dimensions.
 
 > All data in this repository is **simulated**. No real store, sales or location data is included.
 
