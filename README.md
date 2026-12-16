@@ -24,7 +24,7 @@ In retail real estate, **analog forecasting** is a method of predicting sales fo
 
 **Note:** The 'closest' stores are those that are most similar to the proposed site, not the stores that are geographically closest to the site.
 
-I have included the functionality to:
+I have included functionality to:
 * Report model accuracy
 * Tune the feature weights and number of analogs
 * Plot a new site along with its analogs in three-dimensions.
