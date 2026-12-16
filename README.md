@@ -37,7 +37,9 @@ I have included the functionality to:
 
 ## How the Algorithm Works
 
-### Store Segmentation
+### Store Partitions
+
+Retail environments vary drastically so it doesn't make sense to compare a site to all stores in a network. For example, if we consider a possible site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
 
 Urban and suburban stores draw customers from very different trade-area sizes, so each density class uses its own feature definitions:
 
@@ -46,8 +48,6 @@ Urban and suburban stores draw customers from very different trade-area sizes, s
 | Retail | Retail stores within 1/4 mile (`retail_025mi`) | Retail stores within 1/2 mile (`retail_05mi`) |
 | Income | Median household income within 1 mile (`mhi_1mi`) | Median household income within 3 miles (`mhi_3mi`) |
 | Employment | Employment within 1/2 mile (`employment_05mi`) | Employment within 1 mile (`employment_1mi`) |
-
-A site is only ever compared to stores with the same location type **and** density class.
 
 ### Standardization
 
