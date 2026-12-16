@@ -115,7 +115,7 @@ Open `explore_data.ipynb` in Jupyter. It includes:
 python tune_params.py
 ```
 
-The script runs a brute force grid search over the following combinations:
+The script runs a brute force grid search over combinations of the following:
 
 - **Analog count:** from 1 to 5
 - **Each feature weight:** 0.2 to 0.7 in steps of 0.1
