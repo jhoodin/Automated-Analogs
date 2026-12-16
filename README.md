@@ -6,11 +6,13 @@ Analog-based sales forecasting for retail sites, built on a weighted k-nearest-n
 
 - [Project Overview](#project-overview)
 - [How the Algorithm Works](#how-the-algorithm-works)
+-- [Comparable-Store Segmentation](#comparable-store-segmentation)
 - [Usage](#usage)
 - [Repository Contents](#repository-contents)
 - [Installation](#installation)
 - [Input Data Format](#input-data-format)
 - [Possible Extensions](#possible-extensions)
+- [Author](#author)
 
 ## Project Overview
 
@@ -34,7 +36,7 @@ I have included the functionality to:
 
 ## How the Algorithm Works
 
-### Comparable-store segmentation
+### Comparable-Store Segmentation
 
 Urban and suburban stores draw customers from very different trade-area sizes, so each density class uses its own feature definitions:
 
@@ -50,7 +52,7 @@ A site is only ever compared to stores with the same location type **and** densi
 
 Within the candidate pool, each feature is converted to a z-score using the pool's mean and population standard deviation. The site being predicted is scaled with the same values. Without this step, income (tens of thousands of dollars) would swamp retail counts (tens of stores) in the distance calculation.
 
-### Weighted distance
+### Weighted Distance
 
 The distance between a site *a* and a comparable store *b* is
 
@@ -86,7 +88,7 @@ When predicting existing stores, each store is **excluded from its own candidate
 
 ## Usage
 
-### 1. Explore the data
+### 1. Explore the Data
 
 Open `explore_data.ipynb` in Jupyter. It includes:
 
@@ -94,7 +96,7 @@ Open `explore_data.ipynb` in Jupyter. It includes:
 - Correlation heatmaps of sales and the model features for each density class and location type
 - Pair plots (scatter, KDE and histograms) by location type
 
-### 2. Tune the weights and analog count
+### 2. Tune the WWeights and Analog Count
 
 ```bash
 python tune_params.py
@@ -118,7 +120,7 @@ To use the tuned values by default, copy them into `knn_parameters.py`.
 > Note: the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
 
 
-### 3. Evaluate the model on existing stores
+### 3. Evaluate the Model on Existing Stores
 
 ```python
 import pandas as pd
@@ -154,7 +156,7 @@ analog_engine.fit(d1w1=0.5, d1w2=0.3, d1w3=0.4,
                   analog_count=4)
 ```
 
-### 4. Predict a new site
+### 4. Predict a New Site
 
 ```python
 analog_engine.predict_new_site('new_site1.csv')
@@ -178,7 +180,7 @@ Main & 5th,1,1,48,72000,12500
 
 It's simplest to include all six feature columns so the same file layout works for either density class.
 
-### 5. Generate simulated data
+### 5. Generate Simulated Data
 
 ```bash
 python store_simulation.py
