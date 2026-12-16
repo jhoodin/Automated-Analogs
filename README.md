@@ -92,7 +92,7 @@ When predicting existing stores, each store is **excluded from its own candidate
 
 - Mean squared error (MSE) and root mean squared error (RMSE)
 - R-squared
-- Baseline RMSE (always predicting the average store's sales) and the percent improvement over it
+- Baseline RMSE (predicting the average store's sales) and the percent improvement over it
 - Mean and median absolute percent error (MAPE / MdAPE)
 
 ---
@@ -113,20 +113,20 @@ Open `explore_data.ipynb` in Jupyter. It includes:
 python tune_params.py
 ```
 
-The script runs a grid search over:
+The script runs a brute force grid search over:
 
-- **Analog count:** 1–5
-- **Each feature weight:** 0.2–0.7 in steps of 0.1
+- **Analog count:** from 1 to 5
+- **Each feature weight:** 0.2 to 0.7 in steps of 0.1
 
 Because each site is only compared with stores in its own density class, the urban and suburban weights don't affect each other's predictions. The script takes advantage of this by searching each class's weight grid separately (holding the other class at its defaults), which is much faster than searching every combination of all six weights together. For each analog count it then combines the two best weight sets and keeps the count with the lowest overall RMSE.
 
 It prints the best parameters and their error statistics, then shows:
 
-- **Heatmaps** of RMSE across retail and income weights for each density class, with employment fixed at its best value and the best cell starred
-- **RMSE vs. analog count**, compared with the predict-the-mean baseline
+- **RMSE vs. analog count** to illustrate the optimal analog count
+- **Heatmaps** of RMSE across retail and income weights for each density class, (with employment fixed at its best value) and the best cell starred
 - **Predicted vs. actual sales**, colored by density class
 
-To use the tuned values by default, copy them into `knn_parameters.py`.
+In order to use the tuned values by default they have been copied into `knn_parameters.py`.
 
 > Note: the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
 
