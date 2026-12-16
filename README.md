@@ -2,16 +2,21 @@
 
 Analog-based sales forecasting for retail sites, built on a weighted k-nearest-neighbors (KNN) model written from scratch in Python.
 
-In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that look most like it and assuming the new site will perform like them. This project automates that process. For any site, it:
+## Sumamry
 
-1. Narrows the store base to comparable stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
+In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that look most like it and assuming the new site will perform like them. Analog forecasting is old fashioned and simple, but effective. Over time, retail sales forecasting has moved towards more complex and opaque modeling (random forests, neural networks, agentic AI, etc.). However, for the deal makers and executive involved in the strategic decision making process, simplicity and transparency are desirable. Therefore there is a demand for sales models like analog forecasting to be run along side the more modern complex models. This project automates the process of analog forecasting. For any site, it:
+
+1. Narrows the store base to comparable existing stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
 2. Standardizes three relevant features (in this case **retail density**, **median household income** and **employment**) so they are on the same scale.
 3. Finds the *k* most similar or 'closest' stores using a **weighted Euclidean distance**, where the weights reflect how much each feature matters in that density class.
 4. Predicts sales as the average sales of those *k* analog stores.
 
 **Note:** The 'closest' stores are those that are most similar to the proposed site, not the stores that are geographically closest to the site.
 
-I have included the functionality to report accuracy, tune the feature weights and number of analogs, and plot a new site along with its analogs in three-dimensions.
+I have included the functionality to:
+* Report model accuracy
+* Tune the feature weights and number of analogs
+* Plot a new site along with its analogs in three-dimensions.
 
 > All data in this repository is **simulated**. No real store, sales or location data is included.
 
