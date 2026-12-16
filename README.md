@@ -128,6 +128,8 @@ It prints the best parameters and their error statistics, then shows:
 - **Heatmaps** of RMSE across retail and income weights for each density class, (with employment fixed at its best value) and the best cell starred
 - **Predicted vs. actual sales**, colored by density class
 
+![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/231bcc2d2778bf317594b85b0e2771ce6eab5bdc/images/error_by_weight_combination.png)
+
 In order to use the tuned values by default they have been copied into `knn_parameters.py`.
 
 > Note: the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
