@@ -53,7 +53,7 @@ The selection of features to predict store performance is an extensive typic and
 
 Urban and suburban stores draw customers from different trade area extents. To reflect this difference, varying radii are used for the features in each density environment:
 
-| Feature | Urban (density class 1) | Suburban (density class 2) |
+| Feature | Urban (Density Class 1) | Suburban (Density Class 2) |
 |---|---|---|
 | Retail Density | Retail stores within 1/4 mile (`retail_025mi`) | Retail stores within 1/2 mile (`retail_05mi`) |
 | Income | Median household income within 1 mile (`mhi_1mi`) | Median household income within 3 miles (`mhi_3mi`) |
