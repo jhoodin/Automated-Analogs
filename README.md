@@ -203,7 +203,23 @@ This writes `simulated_stores.csv`. For each of the four location type × densit
 - Builds the larger-radius version of each measure from the smaller one, plus noise (or the reverse for suburban stores)
 - Creates sales from a weighted combination of the standardized features, scaled to a target mean and standard deviation, with multiplicative noise
 
-The random seed is fixed (`42`), so the output is reproducible. Edit `n`, the `B` coefficients or the noise level `FI` at the top of the file to change the data.
+The random seed is fixed (`42`), so the output can be reproduced. Edit `n`, the `B` coefficients or the noise level `E` at the top of the file to change the simulation results.
+
+| Variable Name | Description | Default Value |
+|---|---|---|
+| `n` | Store count per density environment and location type combination | 20 |
+| `D1_B1` | The retail density beta coefficient for urban stores | 0.4 |
+| `D1_B2` | The income beta coefficient for urban stores | 0.5 |
+| `D1_B3` | The employment beta coefficient for urban stores | 0.3 |
+| `D1_STD` | The standard deviation of sales for urban stores | 400,000 |
+| `D2_B1` | The retail density beta coefficient for suburban stores | 0.4 |
+| `D2_B2` | The income beta coefficient for suburban stores | 0.4 |
+| `D2_B3` | The employment beta coefficient for suburban stores | 0.3 |
+| `D2_STD` | The standard deviation of sales for suburban stores | 400,000 |
+
+The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important. Feel free to change the seed and any of the variables and then run `explore_data.ipynb` and `tune_params.py` to see what happens! For some reason I find that really enjoyable.
+
+**Note:** The beta coefficients (0.4, 0.5, 0.3, 0.4, 0.4, 0.3) are different from the tuned weights (0.4, 0.3, 0.4, 0.5, 0.4, 0.6). This is due to the randomization introduced to sales (`E`), the small sample size, and the difference in the functional form of the linear combination (in the simulation) and the k-nearest neighbors algorithm.
 
 ---
 
