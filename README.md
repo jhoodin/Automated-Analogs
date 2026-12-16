@@ -40,6 +40,7 @@ I have included the functionality to:
 * Plot a new site along with its analogs in three-dimensions.
 
 > All data in this repository is **simulated**. No real store, sales or location data is included.
+> 
 
 ![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/6e262396266fdfbfe279e8ed2eb887dcf15480ef/images/new_site1_chart.png)
 
