@@ -52,7 +52,7 @@ Within the candidate pool, each feature is converted to a z-score using the pool
 
 ### Weighted distance
 
-The distance between a site *a* and a candidate store *b* is
+The distance between a site *a* and a comparable store *b* is
 
 $$
 d(a, b) = \sqrt{\sum_{i=1}^{3} w_i \,(a_i - b_i)^2}
