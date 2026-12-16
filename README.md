@@ -71,7 +71,7 @@ $$
 d(a, b) = \sqrt{\sum_{i=1}^{3} w_i \,(a_i - b_i)^2}
 $$
 
-A larger weight makes a feature count more when deciding which stores are "similar". The weights default to the values in `knn_parameters.py`. These weights, along with the default number of analog stores, are based on the results of the tuning process discussed [below](#tune-theweights-and-analog-count):
+A larger weight makes a feature count more when deciding which stores are "similar". The weights default to the values in `knn_parameters.py`. These weights, along with the default number of analog stores, are based on the results of the tuning process discussed [below](#tune-the-weights-and-analog-count):
 
 | | Retail | Income | Employment |
 |---|---|---|---|
