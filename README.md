@@ -41,7 +41,17 @@ I have included functionality to:
 
 Retail environments vary drastically so it doesn't make sense to compare a site to all the stores in a network. If we consider a possible site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
 
-Urban and suburban stores draw customers from very different trade-area sizes, so each density class uses its own feature definitions:
+**Note:** Partitioning the stores in this way reduces the effective sample size for a given site to only those stores that are a match. In this database used for this project, the sample size is reduced from 80 total to 20 comparable stores. 
+
+### Feature Selection
+
+The selection of features to predict store performance is an extensive typic and is outside of the scope of this project. For the sake of simplicity I have selected three features measuring retail density, income, and employment. In practical application additional factors would be considered such as:
+* Mass (residential population or in-profile households, etc.)
+* Quality (demographics and psychographics)
+* Competition (counts, per capita, position)
+* Site Attributes (store size, signage, co-tenants, etc.)
+
+Urban and suburban stores draw customers from different trade area extents. To reflect this difference, varying radii are used for the features in each density environment:
 
 | Feature | Urban (density class 1) | Suburban (density class 2) |
 |---|---|---|
