@@ -5,10 +5,10 @@ Analog-based sales forecasting for retail sites, built on a weighted k-nearest-n
 ## Table of Contents
 
 - [Project Overview](#project-overview)
-- [Repository Contents](#repository-contents)
 - [How the Algorithm Works](#how-the-algorithm-works)
-- [Installation](#installation)
 - [Usage](#usage)
+- [Repository Contents](#repository-contents)
+- [Installation](#installation)
 - [Input Data Format](#input-data-format)
 - [Possible Extensions](#possible-extensions)
 
@@ -29,21 +29,6 @@ I have included the functionality to:
 * Plot a new site along with its analogs in three-dimensions.
 
 > All data in this repository is **simulated**. No real store, sales or location data is included.
-
----
-
-## Repository Contents
-
-| File | Description |
-|---|---|
-| `automated_analogs.py` | `AutoAnalogs` class: candidate filtering, standardization, prediction, error reporting, new-site prediction and the 3-D analog chart. |
-| `knn.py` | Lightweight `KNN` regressor with a weighted Euclidean distance. Records the nearest neighbors and their distances so analogs can be reported. |
-| `knn_parameters.py` | Configuration: feature columns, axis labels, feature weights for each density class, and the default number of analogs (`K`). |
-| `main.py` | Example workflow: fit the model, evaluate it on the existing stores, and predict a new site. |
-| `tune_params.py` | Grid search over feature weights and analog count, with heatmaps and diagnostic plots. |
-| `store_simulation.py` | Generates a synthetic store dataset with known relationships between features and sales. |
-| `explore_data.ipynb` | Exploratory data analysis: box plots, correlation heatmaps and pair plots by density class and location type. |
-| `example_stores.csv` | Sample dataset of 80 simulated stores (20 in each location type × density class group). |
 
 ---
 
@@ -96,20 +81,6 @@ When predicting existing stores, each store is **excluded from its own candidate
 - R-squared
 - Baseline RMSE (always predicting the average store's sales) and the percent improvement over it
 - Mean and median absolute percent error (MAPE / MdAPE)
-
----
-
-## Installation
-
-Requires Python 3.9+.
-
-```bash
-git clone https://github.com/jhoodin/automated-analogs.git
-cd automated-analogs
-pip install numpy pandas matplotlib seaborn tqdm
-```
-
-`seaborn` is only needed for the notebook, and `tqdm` only for `tune_params.py`.
 
 ---
 
@@ -221,7 +192,34 @@ This writes `simulated_stores.csv`. For each of the four location type × densit
 
 The random seed is fixed (`42`), so the output is reproducible. Edit `n`, the `B` coefficients or the noise level `FI` at the top of the file to change the data.
 
+---
 
+## Repository Contents
+
+| File | Description |
+|---|---|
+| `automated_analogs.py` | `AutoAnalogs` class: candidate filtering, standardization, prediction, error reporting, new-site prediction and the 3-D analog chart. |
+| `knn.py` | Lightweight `KNN` regressor with a weighted Euclidean distance. Records the nearest neighbors and their distances so analogs can be reported. |
+| `knn_parameters.py` | Configuration: feature columns, axis labels, feature weights for each density class, and the default number of analogs (`K`). |
+| `main.py` | Example workflow: fit the model, evaluate it on the existing stores, and predict a new site. |
+| `tune_params.py` | Grid search over feature weights and analog count, with heatmaps and diagnostic plots. |
+| `store_simulation.py` | Generates a synthetic store dataset with known relationships between features and sales. |
+| `explore_data.ipynb` | Exploratory data analysis: box plots, correlation heatmaps and pair plots by density class and location type. |
+| `example_stores.csv` | Sample dataset of 80 simulated stores (20 in each location type × density class group). |
+
+---
+
+## Installation
+
+Requires Python 3.9+.
+
+```bash
+git clone https://github.com/jhoodin/automated-analogs.git
+cd automated-analogs
+pip install numpy pandas matplotlib seaborn tqdm
+```
+
+`seaborn` is only needed for the notebook, and `tqdm` only for `tune_params.py`.
 
 ---
 
