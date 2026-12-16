@@ -17,8 +17,8 @@ Analog-based sales forecasting for retail sites, built on a weighted k-nearest-n
 
 In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that are most similar to it and assuming the new site will perform like them. Analog forecasting is old-fashioned and simple but effective. Over the last decade retail sales forecasting has moved towards more complex and opaque model types (random forests, neural networks, agentic AI, etc.). But for the deal-makers and executives involved in the decision making process, simplicity and transparency are desirable. There is a demand for simple and intuitive sales models (like analog forecasting) to be run along side the more modern models. This project automates the process of analog forecasting. For any site, it:
 
-1. Narrows the store base to comparable existing stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
-2. Standardizes three relevant features (in this case **retail density**, **median household income** and **employment**) so they are on the same scale.
+1. Narrows the store base to comparable stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
+2. Standardizes relevant features (in this case **retail density**, **median household income** and **employment**) so they are on the same scale.
 3. Finds the *k* most similar or 'closest' stores using a **weighted Euclidean distance**, where the weights reflect how much each feature matters in that density class.
 4. Predicts sales as the average sales of those *k* analog stores.
 
