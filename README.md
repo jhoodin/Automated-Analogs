@@ -39,7 +39,7 @@ I have included functionality to:
 
 ### Store Partitions
 
-Retail environments vary drastically so it doesn't make sense to compare a site to all the stores in a network. For example, if we consider a possible site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
+Retail environments vary drastically so it doesn't make sense to compare a site to all the stores in a network. If we consider a possible site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
 
 Urban and suburban stores draw customers from very different trade-area sizes, so each density class uses its own feature definitions:
 
