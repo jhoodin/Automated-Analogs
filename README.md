@@ -22,7 +22,7 @@ I have included the functionality to:
 
 ---
 
-## Repository contents
+## Repository Contents
 
 | File | Description |
 |---|---|
@@ -37,7 +37,7 @@ I have included the functionality to:
 
 ---
 
-## How it works
+## How the Algorithm Works
 
 ### Comparable-store segmentation
 
