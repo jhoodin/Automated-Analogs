@@ -41,6 +41,8 @@ I have included the functionality to:
 
 > All data in this repository is **simulated**. No real store, sales or location data is included.
 
+![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/6e262396266fdfbfe279e8ed2eb887dcf15480ef/images/new_site1_chart.png)
+
 ---
 
 ## How the Algorithm Works
