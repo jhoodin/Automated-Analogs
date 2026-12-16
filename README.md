@@ -107,6 +107,8 @@ Open `explore_data.ipynb` in Jupyter. It includes:
 - Correlation heatmaps of sales and the model features for each density class and location type
 - Pair plots (scatter, KDE and histograms) by location type
 
+![Alt text] ()
+
 ### Tune the Weights and Analog Count
 
 ```bash
