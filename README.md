@@ -100,7 +100,39 @@ pip install numpy pandas matplotlib seaborn tqdm
 
 ## Usage
 
-### 1. Evaluate the model on existing stores
+### 1. Explore the data
+
+Open `explore_data.ipynb` in Jupyter. It includes:
+
+- Box plots of every feature and of sales, split by location type and density class
+- Correlation heatmaps of sales and the model features for each density class and location type
+- Pair plots (scatter, KDE and histograms) by location type
+
+### 2. Tune the weights and analog count
+
+```bash
+python tune_params.py
+```
+
+The script runs a grid search over:
+
+- **Analog count:** 1–5
+- **Each feature weight:** 0.2–0.7 in steps of 0.1
+
+Because each site is only compared with stores in its own density class, the urban and suburban weights don't affect each other's predictions. The script takes advantage of this by searching each class's weight grid separately (holding the other class at its defaults), which is much faster than searching every combination of all six weights together. For each analog count it then combines the two best weight sets and keeps the count with the lowest overall RMSE.
+
+It prints the best parameters and their error statistics, then shows:
+
+- **Heatmaps** of RMSE across retail and income weights for each density class, with employment fixed at its best value and the best cell starred
+- **RMSE vs. analog count**, compared with the predict-the-mean baseline
+- **Predicted vs. actual sales**, colored by density class
+
+To use the tuned values by default, copy them into `knn_parameters.py`.
+
+> Note: the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
+
+
+### 3. Evaluate the model on existing stores
 
 ```python
 import pandas as pd
@@ -136,7 +168,7 @@ analog_engine.fit(d1w1=0.5, d1w2=0.3, d1w3=0.4,
                   analog_count=4)
 ```
 
-### 2. Predict a new site
+### 4. Predict a new site
 
 ```python
 analog_engine.predict_new_site('new_site1.csv')
@@ -160,35 +192,6 @@ Main & 5th,1,1,48,72000,12500
 
 It's simplest to include all six feature columns so the same file layout works for either density class.
 
-### 3. Run the full example
-
-```bash
-python main.py
-```
-
-### 4. Tune the weights and analog count
-
-```bash
-python tune_params.py
-```
-
-The script runs a grid search over:
-
-- **Analog count:** 1–5
-- **Each feature weight:** 0.2–0.7 in steps of 0.1
-
-Because each site is only compared with stores in its own density class, the urban and suburban weights don't affect each other's predictions. The script takes advantage of this by searching each class's weight grid separately (holding the other class at its defaults), which is much faster than searching every combination of all six weights together. For each analog count it then combines the two best weight sets and keeps the count with the lowest overall RMSE.
-
-It prints the best parameters and their error statistics, then shows:
-
-- **Heatmaps** of RMSE across retail and income weights for each density class, with employment fixed at its best value and the best cell starred
-- **RMSE vs. analog count**, compared with the predict-the-mean baseline
-- **Predicted vs. actual sales**, colored by density class
-
-To use the tuned values by default, copy them into `knn_parameters.py`.
-
-> Note: the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
-
 ### 5. Generate simulated data
 
 ```bash
@@ -203,13 +206,7 @@ This writes `simulated_stores.csv`. For each of the four location type × densit
 
 The random seed is fixed (`42`), so the output is reproducible. Edit `n`, the `B` coefficients or the noise level `FI` at the top of the file to change the data.
 
-### 6. Explore the data
 
-Open `explore_data.ipynb` in Jupyter. It includes:
-
-- Box plots of every feature and of sales, split by location type and density class
-- Correlation heatmaps of sales and the model features for each density class and location type
-- Pair plots (scatter, KDE and histograms) by location type
 
 ---
 
