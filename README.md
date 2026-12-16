@@ -2,7 +2,7 @@
 
 Analog-based sales forecasting for retail sites, built on a weighted k-nearest-neighbors (KNN) model written from scratch in Python.
 
-## Sumamry
+## Summary
 
 In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that look most like it and assuming the new site will perform like them. Analog forecasting is old fashioned and simple, but effective. Over time, retail sales forecasting has moved towards more complex and opaque modeling (random forests, neural networks, agentic AI, etc.). However, for the deal makers and executive involved in the strategic decision making process, simplicity and transparency are desirable. Therefore there is a demand for sales models like analog forecasting to be run along side the more modern complex models. This project automates the process of analog forecasting. For any site, it:
 
