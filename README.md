@@ -10,8 +10,8 @@ Analog-based sales forecasting for retail sites, built on a k-nearest neighbors 
 * [Repository Contents](#repository-contents)
 * [Installation](#installation)
 * [Input Data Format](#input-data-format)
-* [FAQs](#faqs)
 * [Possible Extensions](#possible-extensions)
+* [FAQs](#faqs)
 * [Author](#author)
 
 ## Project Overview
@@ -284,9 +284,24 @@ To use your own features or trade-area definitions, change the column names and 
 
 ---
 
+## Possible Extensions
+
+- Vectorized distance calculations for large store bases
+- More than two density classes or location types
+- Predicting a batch of new sites in one call
+
+---
+
 ## FAQs
 
-### Why build knn from scratch?
+### What is special about this project?
+
+I have worked in location choice modeling for over 20 years and in my opinion there are three things that make this project special:
+1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Additionally, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
+2. **There is an automated method of tuning the feature weights.** The weights for the analog forecast features are usually set either by discussion or based on bivariate correlations with sales. I have never seen the feature weights or analog count optimized to minimize error.
+3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy. 
+
+### Why build KNN from scratch?
 For this project I wanted some non-standard functionality from the k-nearest neighbors model:
 1. To use weighted Euclidean distance (instead of Euclidean distance)
 2. To return the nearest neighbors (not just a prediction)
@@ -298,14 +313,7 @@ It is common to predict sales using a distance weighted average (also known as a
 
 
 
----
 
-## Possible Extensions
-
-- Distance-weighted averaging, so closer analogs count more than farther ones
-- Vectorized distance calculations for large store bases
-- More than two density classes or location types
-- Predicting a batch of new sites in one call
 
 ---
 
