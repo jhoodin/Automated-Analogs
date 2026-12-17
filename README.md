@@ -129,7 +129,7 @@ The script runs a brute force grid search over combinations of the following:
 
 Because each site is only compared with stores in its own density class, the urban and suburban weights don't affect each other's predictions. The script takes advantage of this by searching each class's weight grid separately (holding the other class at its defaults), which is much faster than searching every combination of all six weights together. For each analog count it then combines the two best weight sets and keeps the count with the lowest overall RMSE.
 
-It prints the best parameters and their error statistics, then shows:
+It prints the best parameters and their error statistics, then generates the following figures:
 
 - **RMSE vs. analog count** to illustrate the optimal analog count
 - **Heatmaps** of RMSE across retail and income weights for each density class, (with employment fixed at its best value) and the best cell starred
