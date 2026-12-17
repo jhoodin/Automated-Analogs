@@ -1,6 +1,6 @@
 # Automated Analog Sales Forecasting
 
-Analog-based sales forecasting for retail sites, built on a k-nearest neighbors (KNN) model written from scratch in Python.
+Analog-based sales forecasting for retail sites, built on a k-nearest neighbors (KNN) model written from [scratch](#why-from-scratch) in Python.
 
 ## Table of Contents
 
@@ -285,6 +285,13 @@ To use your own features or trade-area definitions, change the column names and 
 ---
 
 ## FAQs
+
+### Why from scratch?
+There is some non-standard functionality of the k-nearest neighbors model that I needed for this project:
+1. To use weighted Euclidean distance (instead of Euclidean distance)
+2. To return the nearest neighbors (not just a prediction)
+There are work arounds that can be applied the to reproduce these effects from the typical stats libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself - it only took 25 lines of code.
+
 
 
 
