@@ -298,7 +298,7 @@ To use your own features or trade-area definitions, change the column names and 
 
 I have worked in location choice modeling for over 20 years and in my opinion there are three things that make this project special:
 1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Additionally, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
-2. **There is an automated method of tuning the feature weights.** The weights for the analog forecast features are usually set either by discussion or based on bivariate correlations with sales. I have never seen the feature weights or analog count optimized to minimize error.
+2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set either by discussion or based on bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
 3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy. 
 
 ### Why build KNN from scratch?
