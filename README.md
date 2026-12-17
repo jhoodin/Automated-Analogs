@@ -10,6 +10,7 @@ Analog-based sales forecasting for retail sites, built on a weighted k-nearest-n
 * [Repository Contents](#repository-contents)
 * [Installation](#installation)
 * [Input Data Format](#input-data-format)
+* [FAQs](#faqs)
 * [Possible Extensions](#possible-extensions)
 * [Author](#author)
 
@@ -280,6 +281,12 @@ The store file needs one row per store with these columns:
 | `sales` | float | Annual store sales (the target) |
 
 To use your own features or trade-area definitions, change the column names and labels in `knn_parameters.py`.
+
+---
+
+## FAQs
+
+
 
 ---
 
