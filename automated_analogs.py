@@ -147,7 +147,7 @@ class AutoAnalogs:
                 raise ValueError(f"Unknown density class ID {g['dens_class']}")
             n = len(g['positions'])
             if n < 2:
-                continue  # no candidates; the original code also gave NaN here
+                continue  # no candidates
             w = self.d1w if g['dens_class'] == 1 else self.d2w
 
             # Squared weighted distances can be skipped because it does not change which stores are nearest.
