@@ -61,7 +61,13 @@ Urban and suburban stores draw customers from different trade area extents. To r
 
 ### Standardization
 
-Within the candidate pool, each feature is converted to a z-score using the pool's mean and population standard deviation. The site being predicted is scaled with the same values. Without this step, income (tens of thousands of dollars) would swamp retail counts (tens of stores) in the distance calculation.
+Within the candidate pool, each feature is converted to a z-score using the pool's mean and population standard deviation. 
+
+$$
+z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}
+$$
+
+The site being predicted is scaled with the same values. Without this step, income (tens of thousands of dollars) would swamp retail counts (tens of stores) in the distance calculation.
 
 ### Weighted Distance
 
