@@ -23,14 +23,14 @@ In retail real estate, **analog forecasting** is a method of predicting sales fo
 3. Finds the *k* most similar or 'closest' stores using a **weighted Euclidean distance**, where the weights reflect how much each feature matters in that density class.
 4. Predicts sales as the average sales of those *k* analog stores.
 
-> Note: The 'closest' stores are those that are most similar to the proposed site, not the stores that are geographically closest to the physical site.
+> **Note:** The 'closest' stores are those that are most similar to the proposed site, not the stores that are geographically closest to the physical site.
 
 I have included functionality to:
 * Report model accuracy
 * Tune the feature weights and number of analogs
 * Plot a new site along with its analogs in three-dimensions.
 
-> Note: All data in this repository is **simulated**. No real store, sales or location data is included.
+> **Note:** All data in this repository is **simulated**. No real store, sales or location data is included.
 
 ![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/6e262396266fdfbfe279e8ed2eb887dcf15480ef/images/new_site1_chart.png)
 
@@ -42,7 +42,7 @@ I have included functionality to:
 
 Retail environments vary drastically so it doesn't make sense to compare a site to all the stores in a network. If we consider a potential store site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
 
-> Note: Partitioning the stores in this way reduces the effective sample size for a given site to only those stores that are a match. In this database used for this project, the sample size is reduced from 80 total to 20 comparable stores. 
+> **Note:** Partitioning the stores in this way reduces the effective sample size for a given site to only those stores that are a match. In this database used for this project, the sample size is reduced from 80 total to 20 comparable stores. 
 
 ### Feature Selection
 
@@ -139,7 +139,7 @@ It prints the best parameters and their error statistics, then generates the fol
 
 In order to use the tuned values by default they have been copied into `knn_parameters.py`.
 
-> Note: the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
+> **Note:** the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
 
 
 ### Evaluate the Model
@@ -230,7 +230,7 @@ The random seed is fixed (`42`), so the output can be reproduced. Edit `n`, the 
 
 The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important. Feel free to change the seed and any of the variables and then run `explore_data.ipynb` and `tune_params.py` to see what happens! For some reason I find that really enjoyable.
 
-> Note: The beta coefficients (0.4, 0.5, 0.3, 0.4, 0.4, 0.3) are different from the tuned weights (0.4, 0.3, 0.4, 0.5, 0.4, 0.6). This is due to the randomization introduced to sales (`E`), the small sample size, and the difference in the functional form of the linear combination (in the simulation) and the k-nearest neighbors algorithm.
+> **Note:** The beta coefficients (0.4, 0.5, 0.3, 0.4, 0.4, 0.3) are different from the tuned weights (0.4, 0.3, 0.4, 0.5, 0.4, 0.6). This is due to the randomization introduced to sales (`E`), the small sample size, and the difference in the functional form of the linear combination (in the simulation) and the k-nearest neighbors algorithm.
 
 ---
 
