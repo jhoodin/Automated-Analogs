@@ -40,7 +40,7 @@ I have included functionality to:
 
 ### Partitioning Stores
 
-Retail environments vary drastically so it doesn't make sense to compare a site to all the stores in a network. If we consider a possible site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
+Retail environments vary drastically so it doesn't make sense to compare a site to all the stores in a network. If we consider a potential store site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
 
 > Note: Partitioning the stores in this way reduces the effective sample size for a given site to only those stores that are a match. In this database used for this project, the sample size is reduced from 80 total to 20 comparable stores. 
 
