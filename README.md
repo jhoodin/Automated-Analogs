@@ -1,4 +1,4 @@
-# Automated Analogs
+# Automated Analog Sales Forecasting
 
 Analog-based sales forecasting for retail sites, built on a weighted k-nearest-neighbors (KNN) model written from scratch in Python.
 
