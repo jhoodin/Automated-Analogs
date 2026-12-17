@@ -293,7 +293,7 @@ For this project I wanted some non-standard functionality from the k-nearest nei
 There are work arounds that can be applied the to reproduce these effects from the typical stats libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself - it only took 25 lines of code.
 
 ### Why use a simple average to predict sales?
-It is very common to predict sales using a distance weighted average (also known as a weighted KNN model). The most similar (closest) observations get a higher weight in calculating the predicted sales. I have found through experience that most end-users (without a math or CS background) prefer a simple arithmetic average that they can calculate themselves. There is more acceptance of weighting the features to calculate the distance between observations.
+It is common to predict sales using a distance weighted average (also known as a weighted KNN model). The most similar observations get a higher weight in calculating the predicted sales. I have found through experience that most end-users (without a math or CS background) prefer a simple arithmetic average that they can calculate themselves. There is more acceptance of weighting the features to calculate the distance between observations.
 
 
 
