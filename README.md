@@ -23,7 +23,7 @@ In retail real estate, **analog forecasting** is a method of predicting sales fo
 3. Finds the *k* most similar or 'closest' stores using a **weighted Euclidean distance**, where the weights reflect how much each feature matters in that density class.
 4. Predicts sales as the average sales of those *k* analog stores.
 
-> Note: The 'closest' stores are those that are most similar to the proposed site, not the stores that are geographically closest to the site.
+> Note: The 'closest' stores are those that are most similar to the proposed site, not the stores that are geographically closest to the physical site.
 
 I have included functionality to:
 * Report model accuracy
