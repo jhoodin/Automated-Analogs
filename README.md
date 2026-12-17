@@ -1,6 +1,6 @@
 # Automated Analog Sales Forecasting
 
-Analog-based sales forecasting for retail sites, built on a k-nearest-neighbors (KNN) model written from scratch in Python.
+Analog-based sales forecasting for retail sites, built on a k-nearest neighbors (KNN) model written from scratch in Python.
 
 ## Table of Contents
 
