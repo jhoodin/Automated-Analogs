@@ -46,11 +46,7 @@ Retail environments vary drastically so it doesn't make sense to compare a site 
 
 ### Feature Selection
 
-The selection of features to predict store performance is an extensive typic and is outside of the scope of this project. For the sake of simplicity I have selected three features measuring retail density, income, and employment. In practical application additional factors would be considered such as:
-* Mass (residential population or in-profile households, etc.)
-* Quality (demographics and psychographics)
-* Competition (counts, per capita, position)
-* Site Attributes (store size, signage, co-tenants, etc.)
+The [selection]() of features to predict store performance is an extensive typic and is outside of the scope of this project. For the sake of simplicity I have selected [three](#why-use-three-features) features measuring retail density, income, and employment. 
 
 Urban and suburban stores draw customers from different trade area extents. To reflect this difference, varying radii are used for the features in each density environment:
 
@@ -311,6 +307,20 @@ There are work arounds that can be applied the to reproduce these effects from t
 ### Why use a simple average to predict sales?
 It is common to predict sales using a distance weighted average (also known as a weighted KNN model). The most similar observations get a higher weight in calculating the predicted sales. I have found through experience that most end-users (without a math or CS background) prefer a simple arithmetic average that they can calculate themselves. There is more acceptance of weighting the features to calculate the distance between observations.
 
+### Why use these specific features?
+
+The features chosen for the model are often found to be important predictors of retail store sales. When selecting features 
+
+In practical application additional factors would be considered such as:
+* Mass (residential population or in-profile households, etc.)
+* Quality (demographics and psychographics)
+* Competition (counts, per capita, position)
+* Site Attributes (store size, signage, co-tenants, etc.)
+
+### Why use three features?
+In the industry it is more common to use four or five features. As more features are added the variance weighted average distance becomes reduced, decreasing the accuracy of the predictions. I used three features for two reasons:
+1. So that they could be displayed in a three-dimensional graph.
+2. To keep the model relatively simple and transparent.
 
 
 
