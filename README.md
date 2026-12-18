@@ -1,4 +1,4 @@
-# Automated Analog Sales Forecasting
+![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/5cd6b8ca1a9d89a9156a545c2f9e92fc5afc9278/images/banner1.png)
 
 Analog-based sales forecasting for retail sites, built on a k-nearest neighbors (KNN) model written from [scratch](#why-build-knn-from-scratch) in Python.
 
