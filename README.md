@@ -313,9 +313,7 @@ In the industry it is more common to use four or five features. As more features
 2. To keep the model relatively simple and transparent.
 3. To avoid reducing the variance in distance.
 
-The features chosen for the model (retail, income, and employment) are often found to be important predictors of retail store sales. When selecting features care should be taken to use uncorrelated measures. If one of the features is highly correlated with another, it will increase the random variation (noise) of the data without adding to predictive power (signal). The [exploratory data analysis](#explore-the-data) in this project found that the features are not closely correlated with each other. 
-
-In practical application additional factors could be considered such as:
+The features chosen for the model (retail, income, and employment) are often found to be important predictors of retail store sales. When selecting features care should be taken to use uncorrelated measures. If one of the features is highly correlated with another, it will increase the random variation (noise) of the data without adding to predictive power (signal). The [exploratory data analysis](#explore-the-data) in this project found that the features are not closely correlated with each other. In practical application, additional factors could be considered such as:
 * Mass (residential population or in-profile households, etc.)
 * Quality (demographics and psychographics)
 * Competition (counts, per capita, position)
