@@ -308,7 +308,7 @@ There are work arounds that can be applied the to reproduce these effects from t
 It is common to predict sales using a distance weighted average (also known as a weighted KNN model). The most similar observations get a higher weight in calculating the predicted sales. I have found through experience that most end-users (without a math or CS background) prefer a simple arithmetic average that they can calculate themselves. There is more acceptance of weighting the features to calculate the distance between observations.
 
 ### Why these features and why three?
-In the industry it is more common to use four or five features. As more features are added, the variance of weighted average distance becomes reduced (decreasing the accuracy of the predictions). I used three features for two reasons:
+In the industry it is more common to use four or five features. As more features are added, the variance of weighted average distance becomes reduced (decreasing the accuracy of the predictions). I used three features for three reasons:
 1. So that they could be displayed in a three-dimensional graph.
 2. To keep the model relatively simple and transparent.
 3. To avoid reducing the variance in distance.
