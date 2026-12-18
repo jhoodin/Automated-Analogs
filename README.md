@@ -46,7 +46,7 @@ Retail environments vary drastically so it doesn't make sense to compare a site 
 
 ### Feature Selection
 
-The [selection]() of features to predict store performance is an extensive typic and is outside of the scope of this project. For the sake of simplicity I have selected [three](#why-use-three-features) features measuring retail density, income, and employment. 
+The [selection](#why-these-features-and-why-three) of features to predict store performance is an extensive typic and is outside of the scope of this project. For the sake of simplicity I have selected [three](#why-these-features-and-why-three) features measuring retail density, income, and employment. 
 
 Urban and suburban stores draw customers from different trade area extents. To reflect this difference, varying radii are used for the features in each density environment:
 
@@ -316,7 +316,7 @@ In practical application additional factors would be considered such as:
 * Competition (counts, per capita, position)
 * Site Attributes (store size, signage, co-tenants, etc.)
 
-### Why use three features?
+### Why these features and why three?
 In the industry it is more common to use four or five features. As more features are added the variance weighted average distance becomes reduced, decreasing the accuracy of the predictions. I used three features for two reasons:
 1. So that they could be displayed in a three-dimensional graph.
 2. To keep the model relatively simple and transparent.
