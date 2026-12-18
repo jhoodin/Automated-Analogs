@@ -137,7 +137,7 @@ It prints the best parameters and their error statistics, then generates the fol
 - **Heatmaps** of RMSE across retail and income weights for each density class, (with employment fixed at its best value) and the best cell starred
 - **Predicted vs. actual sales**, colored by density class
 
-![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/6c08ecbd8f2d54f98c0b57f3a8ad71c52bb808c9/images/error_by_weight_combo.png)
+![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/e72e331d37e3fd02115837d5024e1f2a72c5434a/images/error_by_weight_combination_v1.png)
 
 In order to use the tuned values by default they have been copied into `knn_parameters.py`.
 
