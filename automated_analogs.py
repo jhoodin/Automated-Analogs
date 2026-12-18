@@ -63,7 +63,7 @@ class AutoAnalogs:
         self.analog_count = None  # so predict_new_site can check that fit() was called
         self.new_site_data = None
 
-        # NEW: precompute everything the leave-one-out search needs that does not
+        # Precompute everything the leave-one-out search needs that does not
         # depend on the weights, so each fit/predict during tuning is just a few
         # small matrix operations
         self._groups = self._build_loo_groups()
