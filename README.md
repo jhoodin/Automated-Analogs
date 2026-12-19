@@ -89,7 +89,7 @@ The predicted sales figure is the [simple](#why-use-a-simple-average-to-predict-
 
 ### Evaluation
 
-When predicting existing stores, each store is **excluded from its own candidate pool**. That makes the in-sample results behave like leave-one-out cross-validation, so the error statistics are an honest estimate of how the model would do on a site it has never seen.
+When predicting existing stores, each store is **excluded from its own candidate pool**. That makes the in-sample results behave like [leave-one-out cross-validation](#whyuse-leave-one-out-cross-validation), so the error statistics are an honest estimate of how the model would do on a site it has never seen.
 
 `show_error()` reports:
 
@@ -318,6 +318,9 @@ When selecting features care should be taken to use uncorrelated measures. If on
 * Quality (demographics and psychographics)
 * Competition (counts, per capita, position)
 * Site Attributes (store size, signage, co-tenants, etc.)
+
+### Why use leave-one-out cross-validation?
+Pass
 
 
 
