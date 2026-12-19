@@ -328,9 +328,6 @@ In short yes, the model is scalable.
 Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example), would not be very demanding. As the sample size grows however, the number of calculations grow geometrically. If the model were fit many times for the purposes of parameter tuning, the memory requirements would quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
 
 In order to make the model scalable, three major improvements have been made:
-1. Lookup tables are used instead of `for` loops.
-2. The calculations have been simplified.
-3. The distance calculations are vectorized.
 
 #### 1. Lookup Tables Instead of Loops
 * A given store or site is only compared to stores within in its own density class and location type. A table of the sum of squares for each group of stores is generated. The sum of squares can then be adjusted for each store to get the relevant leave-one-out standard deviation by applying the following equation to the groups sum of squares: (ss - (n/(n-1)) * c**2).
