@@ -323,8 +323,27 @@ When selecting features care should be taken to use uncorrelated measures. If on
 Pass
 
 ### Is the model scalable?
-Pass
+In short yes, the model is scalable. 
 
+Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example), would not be very demanding. As the sample size grows however, the number of calculations grow geometrically. If the model were fit many times for the purposes of parameter tuning, the memory requirements would quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
+
+In order to make the model scalable, three major improvements have been made:
+1. Lookup tables are used instead of `for` loops.
+2. The calculations have been simplified.
+3. The distance calculations are vectorized.
+
+#### 1. Lookup Tables Instead of Loops
+* A given store or site is only compared to stores within in its own density class and location type. A table of the sum of squares for each group of stores is generated. The sum of squares can then be adjusted for each store to get the relevant leave-one-out standard deviation by applying the following equation to the groups sum of squares: (ss - (n/(n-1)) * c**2).
+* For each store in a peer group, a table of scaled distances to each other store is created for each feature. Then the weights can be applied to each of these distances through a simple matrix multiplication.
+* The distance of a store to itself is set to infinity. So the store won't be chosen as a nearest neighbor, instead of filtering with a conditional statement,
+
+#### 2. Simplified Calculations
+* Distances are only calculated on observations that are standardized with the same mean and standard deviation. So, the difference can be simplified to remove the mean:
+    (x_i − mean)/sd − (x_j − mean)/sd = (x_i − x_j)/sd
+* When calculating Euclidean distance the square root is taken, however the rank of each distance is not changed if the square root is not taken. so that step can be skipped.
+
+#### 3. Vectorized Distance Calculations
+* In order to calculate the distance of a store to all of the other stores in its group, NumPy broadcasting is used rather than a `for` loop.
 
 
 ---
