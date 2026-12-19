@@ -32,7 +32,7 @@ I have included functionality to:
 
 > **Note:** All data in this repository is **simulated**. No real store, sales or location data is included.
 
-![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/7bc7dec1629d78ecf66811e77a3072d2ad8f1ce6/images/new_site_rotation.gif)
+![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/a4cde2b8ca8ca1084d110547538f3717582d1e0f/images/new_site_rotation_v2.gif)
 
 ---
 
