@@ -33,7 +33,7 @@ I have included functionality to:
 
 > **Note:** All data in this repository is **simulated**. No real store, sales or location data is included.
 
-![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/a4cde2b8ca8ca1084d110547538f3717582d1e0f/images/new_site_rotation_v2.gif)
+![3-D Plot of a new site and its analog stores](https://github.com/jhoodin/Automated-Analogs/blob/a4cde2b8ca8ca1084d110547538f3717582d1e0f/images/new_site_rotation_v2.gif)
 
 ---
 
@@ -113,7 +113,7 @@ Open `explore_data.ipynb` in Jupyter. It includes:
 
 The [findings of the EDA](#what-are-the-results-of-the-eda) support both the segmentation of stores into groups and the selection of the chosen features.
 
-![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/6dd50366a482d218d17b4e567dd9f22d9f5784dc/images/pairplot.png)
+![A pair grid of scatter plots, KDE's, and histograms for the features and target variable](https://github.com/jhoodin/Automated-Analogs/blob/6dd50366a482d218d17b4e567dd9f22d9f5784dc/images/pairplot.png)
 
 ### Tune the Weights and Analog Count
 
@@ -136,7 +136,7 @@ The following figures are generated to illustrate the improvements gained by the
 - **Heatmaps** of RMSE across retail and income weights for each density class (with employment fixed at its best value), and the best cell starred
 - **Predicted vs. actual sales**, colored by density class
 
-![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/e72e331d37e3fd02115837d5024e1f2a72c5434a/images/error_by_weight_combination_v1.png)
+![Heatmap of RMSE for different weight combinations](https://github.com/jhoodin/Automated-Analogs/blob/e72e331d37e3fd02115837d5024e1f2a72c5434a/images/error_by_weight_combination_v1.png)
 
 In order to use the tuned values by default they have been copied into `knn_parameters.py`.
 
