@@ -29,6 +29,7 @@ I have included functionality to:
 * Report model accuracy
 * Tune the feature weights and number of analogs
 * Plot a new site along with its analogs in three-dimensions.
+* Create a simulated dataset.
 
 > **Note:** All data in this repository is **simulated**. No real store, sales or location data is included.
 
