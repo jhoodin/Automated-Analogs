@@ -26,7 +26,7 @@ y = data['sales']
 analog_engine = AutoAnalogs(X, y)
 
 # ======================================================================================
-# 2 to 6: TUNING
+# 2 through 6: TUNING
 # ======================================================================================
 
 # 2. Define parameters (weights) and values to try
