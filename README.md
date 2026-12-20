@@ -372,7 +372,7 @@ $$
 #### 3. Vectorized Distance Calculations
 * In order to calculate the distance of a store to all of the other stores in its group, NumPy broadcasting is used rather than a `for` loop.
 
-Prior to optimization, tuning the parameters would take about 6.5 minutes. After optimization the same process now takes 2.5 seconds, am improvement of about 150x. 
+Prior to optimization, tuning the parameters would take about 6.5 minutes. After optimization the same process now takes 2.5 seconds, an improvement of about 150x. 
 
 ---
 
