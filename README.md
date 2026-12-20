@@ -301,16 +301,19 @@ To use your own features or trade-area definitions, change the column names and 
 I have worked in location choice modeling for over 20 years and in my opinion there are three things that make this project special:
 1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Furthermode, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
 2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set by either consessus or based on bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
-3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy. 
+3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy.
+Go back to the top [here](#table-of-contents)
 
 ### Why build KNN from scratch?
 For this project I wanted some non-standard functionality from the k-nearest neighbors model:
 1. To use weighted Euclidean distance (instead of Euclidean distance)
 2. To return the nearest neighbors (not just a prediction)
 There are work arounds that can be applied the to produce these effects from the typical statistics libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself.
+Go back to the top [here](#table-of-contents)
 
 ### Why use a simple average to predict sales?
 It is common in machine learning to predict the target using a distance weighted average (also known as a weighted KNN model). The most similar observations get a higher weight in calculating the predicted sales. I have found through experience that most end-users (without a math or CS background) prefer a simple arithmetic average that they can validate themselves. There is more acceptance of weighting the features to calculate the distance between observations.
+Go back to Prediction [here](#prediction)
 
 ### Why these features and why three?
 In the industry it is more common to use four or five features. As more features are added, the variance of weighted average distance becomes reduced (decreasing the accuracy of the predictions). I have used three features for three reasons:
