@@ -229,7 +229,7 @@ The random seed is fixed (`42`), so the output can be reproduced. Edit the sampl
 | `D2_B3` | The employment beta coefficient for suburban stores | 0.3 |
 | `D2_STD` | The standard deviation of sales for suburban stores | 400,000 |
 
-The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important. Feel free to change the seed and any of the variables and then run `explore_data.ipynb` and `tune_params.py` to see what happens!
+The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important. Feel free to change the seed and any of the variables and then point `explore_data.ipynb` and `tune_params.py` to the simulated data (`simulated_stores.csv`) and see what happens!
 
 > **Note:** The beta coefficients (0.4, 0.5, 0.3, 0.4, 0.4, 0.3) are different from the tuned weights (0.4, 0.3, 0.4, 0.5, 0.4, 0.6). This is due to the randomization introduced to sales (`E`), the small sample size, and the difference in the functional form of the linear combination (in the simulation) and the k-nearest neighbors algorithm.
 
