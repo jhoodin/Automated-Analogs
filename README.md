@@ -28,8 +28,8 @@ In retail real estate, **analog forecasting** is a method of predicting sales fo
 I have included functionality to:
 * Report model accuracy
 * Tune the feature weights and number of analogs
-* Plot a new site along with its analogs in three dimensions.
-* Create a simulated dataset.
+* Plot a new site along with its analogs in three dimensions
+* Create a simulated dataset
 
 > **Note:** All data in this repository is **simulated**. No real store, sales or location data is included.
 
@@ -128,19 +128,19 @@ The script runs a brute-force grid search over combinations of the following:
 
 Because each site is only compared with stores in its own density class, the urban and suburban weights don't affect each other's predictions. The script takes advantage of this by searching each class's weight grid separately (holding the other class at its defaults), which is much faster than searching every combination of all six weights together. For each analog count it then combines the best set of weights and keeps the count with the lowest overall RMSE.
 
-Grid search is computationally taxing and the code was refactored to improve efficiency and [scalability](#is-the-model-scalable).
+Grid search is computationally taxing, and the code was refactored to improve efficiency and [scalability](#is-the-model-scalable).
 
 The following figures are generated to illustrate the improvements gained by the tuned parameters relative to the other values:
 
 - **RMSE vs. analog count** to illustrate the optimal analog count
-- **Heatmaps** of RMSE across retail and income weights for each density class, (with employment fixed at its best value) and the best cell starred
+- **Heatmaps** of RMSE across retail and income weights for each density class (with employment fixed at its best value), and the best cell starred
 - **Predicted vs. actual sales**, colored by density class
 
 ![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/e72e331d37e3fd02115837d5024e1f2a72c5434a/images/error_by_weight_combination_v1.png)
 
 In order to use the tuned values by default they have been copied into `knn_parameters.py`.
 
-> **Note:** the tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
+> **Note:** The tuned parameters are chosen using the same leave-one-out errors they are scored on, so the reported error after tuning will be somewhat optimistic. With a larger store base, holding out a separate test set would give a cleaner estimate.
 
 
 ### Evaluate the Model
@@ -300,7 +300,7 @@ To use your own features or trade-area definitions, change the column names and 
 
 I have worked in location choice modeling for over 20 years and in my opinion there are three things that make this project special:
 1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Furthermore, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
-2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set by either consensus or based on bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
+2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set either by consensus or by bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
 3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy.
 
 Go back to the top [here](#table-of-contents)
@@ -362,7 +362,7 @@ Go back to Explore the Data [here](#explore-the-data)
 ### Is the model scalable?
 In short yes, the model is scalable. 
 
-Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example), would not be very demanding. As the sample size grows however, the number of calculations grows geometrically. If the model is fit many times for the purposes of parameter tuning, the memory requirements quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
+Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example) would not be very demanding. As the sample size grows however, the number of calculations grows geometrically. If the model is fit many times for the purposes of parameter tuning, the memory requirements quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
 
 In order to make the model scalable, three major improvements have been made:
 
