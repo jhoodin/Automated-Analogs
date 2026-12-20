@@ -395,8 +395,12 @@ $$
 
 Prior to optimization, tuning the parameters would take about 6.5 minutes. After optimization the same process now takes 2.5 seconds, an improvement of about 150x. 
 
+Go back to Tune the Weights and Analog Count [here](#tune-the-weights-and-analog-count)
+
 ---
 
 ## Author
 
 **Joshua Hoodin** — [github.com/jhoodin](https://github.com/jhoodin)
+
+Go back to the top [here](#table-of-contents)
