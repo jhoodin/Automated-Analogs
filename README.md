@@ -339,7 +339,11 @@ $$
 SS_{-i} = SS - \frac{n}{n-1} \ c_i^2
 $$
 
-where: $c_i$ is the store's centered value
+where: $c_i$ is the store's centered value:
+
+$$
+c_i = x_i - \bar{x}
+$$
 
 * For each store in a peer group, a table of scaled distances to each other store is created for each feature. Then the weights can be applied to each of these distances through a simple matrix multiplication.
 * The distance of a store to itself is set to infinity. So the store won't be chosen as a nearest neighbor, instead of filtering with a conditional statement,
