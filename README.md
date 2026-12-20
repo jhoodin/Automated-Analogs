@@ -355,7 +355,7 @@ $$
 \frac{x_i - \bar{x}}{s} - \frac{x_j - \bar{x}}{s} = \frac{x_i - x_j}{s}
 $$
 
-* When calculating Euclidean distance the square root is taken, however the rank of each distance is not changed if the square root is not taken. so that step can be skipped.
+* When calculating Euclidean distance the square root is taken, however the rank of each distance is not changed if the square root is not taken, so that step can be skipped.
 
 #### 3. Vectorized Distance Calculations
 * In order to calculate the distance of a store to all of the other stores in its group, NumPy broadcasting is used rather than a `for` loop.
