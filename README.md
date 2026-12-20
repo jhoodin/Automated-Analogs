@@ -59,7 +59,7 @@ Urban and suburban stores draw customers from different trade area extents. To r
 
 ### Standardization
 
-Within the candidate pool where i is the store and j is the feature, each feature is converted to a z-score using the pool's mean and population standard deviation. 
+Within the candidate pool where i is the store and j is the feature, each feature is converted to a z-score using the pool's mean and population standard deviation. When an existing store is predicted, it is removed from the pool before the mean and SD are computed.
 
 $$
 z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}
