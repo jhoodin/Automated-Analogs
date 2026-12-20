@@ -108,8 +108,10 @@ When predicting existing stores, each store is **excluded from its own candidate
 Open `explore_data.ipynb` in Jupyter. It includes:
 
 - Box plots of every feature and of sales, split by location type and density class
-- Correlation heatmaps of sales and the model features for each density class and location type
+- Bivariate and partial correaltion heatmaps of sales and the model features for each density class and location type
 - Pair plots (scatter, KDE and histograms) by location type
+
+The [findings of the EDA](#what-are-the-results-of-the-EDA) support both the segmentation of stores into groups and the selection of the chosen features.
 
 ![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/6dd50366a482d218d17b4e567dd9f22d9f5784dc/images/pairplot.png)
 
@@ -336,6 +338,10 @@ I have elected use leave-one-out cross-validation because I think that in this c
 The importance of the single con should not be underestimated. A possible solution would be to use k-folds cross-validation for the rest of the potential analogs after holing out the store from its own analogs. This maintains the benefit of pro 1 and alleviates con 1. However, the error estimates would be overly pessimistic and volatile (per pros 2 and 3). 
 
 > **Note:** In retail sales forecasting it very common to have candidate pools this small (or smaller).
+
+### What are the results of the EDA?
+
+
 
 ### Is the model scalable?
 In short yes, the model is scalable. 
