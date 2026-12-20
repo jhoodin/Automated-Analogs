@@ -228,6 +228,7 @@ The random seed is fixed (`42`), so the output can be reproduced. Edit the sampl
 | `D2_B2` | The income beta coefficient for suburban stores | 0.4 |
 | `D2_B3` | The employment beta coefficient for suburban stores | 0.3 |
 | `D2_STD` | The standard deviation of sales for suburban stores | 400,000 |
+| `E` | The multiplicative noise term | 0.1 |
 
 The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important. Feel free to change the seed and any of the variables and then point `explore_data.ipynb` and `tune_params.py` to the simulated data (`simulated_stores.csv`) and see what happens!
 
