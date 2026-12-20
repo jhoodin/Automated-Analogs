@@ -59,7 +59,7 @@ Urban and suburban stores draw customers from different trade area extents. To r
 
 ### Standardization
 
-Within the candidate pool where i is the store and j is the feature, each feature is converted to a z-score using the pool's mean and population standard deviation. When an existing store is predicted, it is removed from the pool before the mean and SD are computed.
+Within the candidate pool, each feature j for store i is converted to a z-score using the pool's mean and population standard deviation. When an existing store is predicted, it is removed from the pool before the mean and SD are computed.
 
 $$
 z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}
@@ -75,7 +75,7 @@ $$
 d(a, b) = \sqrt{\sum_{j=1}^{3} w_j (a_j - b_j)^2}
 $$
 
-A larger weight makes a feature count more when deciding which stores are "similar". The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important.The weights default to the values in `knn_parameters.py`. These weights, along with the default number of analog stores, are based on the results of the tuning process discussed [below](#tune-the-weights-and-analog-count):
+A larger weight makes a feature count more when deciding which stores are "similar". The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important. The weights default to the values in `knn_parameters.py`. These weights, along with the default number of analog stores, are based on the results of the tuning process discussed [below](#tune-the-weights-and-analog-count):
 
 | | Retail | Income | Employment |
 |---|---|---|---|
@@ -313,7 +313,7 @@ For this project I wanted some non-standard functionality from the k-nearest nei
 1. To use weighted Euclidean distance (instead of Euclidean distance)
 2. To make it simpler to get the neighbors and predictions together
 
-There are workarounds that can be applied the to produce these effects from the typical statistics libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself.
+There are workarounds that can be applied to produce these effects from the typical statistics libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself.
 
 Go back to the top [here](#table-of-contents)
 
@@ -337,16 +337,16 @@ It is common in machine learning to predict the target using a distance weighted
 Go back to Prediction [here](#prediction)
 
 ### Why use leave-one-out cross-validation?
-Cross-validation is required when assessing a k-nearest neighbors model because observation should never be included as a potential nearest neighbor, especially if the count of nearest neighbors is low (k=3 for example). The distance to itself would always be zero, and so it would always be selected and error would be ***drastically*** underestimated. I have elected to use leave-one-out cross-validation because I think that in this case, the pros outweigh the cons. 
+Cross-validation is required when assessing a k-nearest neighbors model because an observation should never be included as its own nearest neighbor, especially if the count of nearest neighbors is low (k=3 for example). The distance to itself would always be zero, and so it would always be selected and error would be ***drastically*** underestimated. I have elected to use leave-one-out cross-validation because I think that in this case, the pros outweigh the cons. 
 
 #### Pros:
-1. The candidate pools are small. Because the analogs are only selected from stores with matching density class and location type, each group only has 20 stores. Using a cross-validation method like k-fold or a hold-out set would reduce the count beyond the 19 resulting from leave-one-out cross-validation. This would generate overly pessimistic error estimates. 
+1. The candidate pools are small. Because the analogs are only selected from stores with matching density class and location type, each group only has 20 stores. Using a cross-validation method like k-fold or a hold-out set would reduce the count below the 19 resulting from leave-one-out cross-validation. This would generate overly pessimistic error estimates. 
 2. The results are stable. Because leave-one-out cross-validation has no randomization the same data will always produce the same error and the same tuning results. The randomization used in other cross-validation methods would produce differing results each pass and would require repeated passes. Because of the low counts mentioned in 1. above, the sparse data would produce volatile results.
 
 #### Cons:
 1. The error after tuning is too optimistic. With only 80 stores, part of the "best" result is luck: the winning weights fit these particular stores.
 
-The importance of the single con should not be underestimated. However, the error estimates would still be overly pessimistic and volatile. 
+The importance of the single con should not be underestimated. However, the alternatives (k-fold or a hold-out set) would produce error estimates that are overly pessimistic and volatile.
 
 > **Note:** In retail sales forecasting it is very common to have candidate pools this small (or smaller).
 
