@@ -340,7 +340,7 @@ The importance of the single con should not be underestimated. A possible soluti
 ### Is the model scalable?
 In short yes, the model is scalable. 
 
-Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example), would not be very demanding. As the sample size grows however, the number of calculations grow geometrically. If the model were fit many times for the purposes of parameter tuning, the memory requirements would quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
+Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example), would not be very demanding. As the sample size grows however, the number of calculations grow geometrically. If the model is fit many times for the purposes of parameter tuning, the memory requirements quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
 
 In order to make the model scalable, three major improvements have been made:
 
