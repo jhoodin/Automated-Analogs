@@ -43,7 +43,7 @@ I have included functionality to:
 
 Retail environments vary drastically, so it doesn't make sense to compare a site to all the stores in a network. If we consider a potential store site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
 
-> **Note:** Partitioning the stores in this way reduces the effective sample size for a given site to only those stores that are a match. In this database used for this project, the sample size is reduced from 80 total to 20 comparable stores. 
+> **Note:** Partitioning the stores in this way reduces the effective sample size for a given site to only those stores that are a match. In this database used for this project, the sample size is reduced from 80 total stores to 20 comparable stores. 
 
 ### Feature Selection
 
@@ -126,9 +126,9 @@ The script runs a brute force grid search over combinations of the following:
 
 Because each site is only compared with stores in its own density class, the urban and suburban weights don't affect each other's predictions. The script takes advantage of this by searching each class's weight grid separately (holding the other class at its defaults), which is much faster than searching every combination of all six weights together. For each analog count it then combines the best set of weights and keeps the count with the lowest overall RMSE.
 
-Grid search is computationally taxing and the code was vectorized and refactored to improve efficiency and [scalability](#is-the-model-scalable?).
+Grid search is computationally taxing and the code was refactored to improve efficiency and [scalability](#is-the-model-scalable?).
 
-The following figure are generated to illustrate the improvements gained by the tuned parameters relative to the other values:
+The following figures are generated to illustrate the improvements gained by the tuned parameters relative to the other values:
 
 - **RMSE vs. analog count** to illustrate the optimal analog count
 - **Heatmaps** of RMSE across retail and income weights for each density class, (with employment fixed at its best value) and the best cell starred
@@ -213,7 +213,7 @@ This writes `simulated_stores.csv`. For each of the four location type × densit
 - Builds the larger-radius version of each measure from the smaller one, plus noise (or the reverse for suburban stores)
 - Creates sales from a weighted combination of the standardized features, scaled to a target mean and standard deviation, with multiplicative noise
 
-The random seed is fixed (`42`), so the output can be reproduced. Edit `n`, the `B` coefficients or the noise level `E` at the top of the file to change the simulation results.
+The random seed is fixed (`42`), so the output can be reproduced. Edit the sample size per group `n`, the `B` coefficients or the noise level `E` at the top of the file to change the simulation results.
 
 | Variable Name | Description | Default Value |
 |---|---|---|
@@ -227,7 +227,7 @@ The random seed is fixed (`42`), so the output can be reproduced. Edit `n`, the 
 | `D2_B3` | The employment beta coefficient for suburban stores | 0.3 |
 | `D2_STD` | The standard deviation of sales for suburban stores | 400,000 |
 
-The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important. Feel free to change the seed and any of the variables and then run `explore_data.ipynb` and `tune_params.py` to see what happens! For some reason I find that really enjoyable.
+The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important. Feel free to change the seed and any of the variables and then run `explore_data.ipynb` and `tune_params.py` to see what happens!
 
 > **Note:** The beta coefficients (0.4, 0.5, 0.3, 0.4, 0.4, 0.3) are different from the tuned weights (0.4, 0.3, 0.4, 0.5, 0.4, 0.6). This is due to the randomization introduced to sales (`E`), the small sample size, and the difference in the functional form of the linear combination (in the simulation) and the k-nearest neighbors algorithm.
 
@@ -237,14 +237,16 @@ The weights do **not** need to add up to 1 for a given density class. Only their
 
 | File | Description |
 |---|---|
-| `automated_analogs.py` | `AutoAnalogs` class: candidate filtering, standardization, prediction, error reporting, new-site prediction and the 3-D analog chart. |
-| `knn.py` | Lightweight `KNN` regressor with a weighted Euclidean distance. Records the nearest neighbors and their distances so analogs can be reported. |
+| `automated_analogs.py` | `AutoAnalogs` class: candidate filtering, standardization, prediction, error reporting, new-site prediction, and the 3-D analog chart. |
+| `knn.py` | Lightweight k-nearest neighbors regressor with a weighted Euclidean distance. Records the nearest neighbors and their distances so analogs can be reported. |
 | `knn_parameters.py` | Configuration: feature columns, axis labels, feature weights for each density class, and the default number of analogs (`K`). |
 | `main.py` | Example workflow: fit the model, evaluate it on the existing stores, and predict a new site. |
 | `tune_params.py` | Grid search over feature weights and analog count, with heatmaps and diagnostic plots. |
 | `store_simulation.py` | Generates a synthetic store dataset with known relationships between features and sales. |
 | `explore_data.ipynb` | Exploratory data analysis: box plots, correlation heatmaps and pair plots by density class and location type. |
 | `example_stores.csv` | Sample dataset of 80 simulated stores (20 in each location type × density class group). |
+| `new_site1.csv` | Example new site to so a new-site prediction can be produced (urban street retail). |
+| `new_site2.csv` | Example new site to so a new-site prediction can be produced (suburban shopping center). |
 
 ---
 
@@ -295,29 +297,29 @@ To use your own features or trade-area definitions, change the column names and 
 ### What is special about this project?
 
 I have worked in location choice modeling for over 20 years and in my opinion there are three things that make this project special:
-1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Additionally, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
-2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set either by discussion or based on bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
+1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Furthermode, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
+2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set by either consessus or based on bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
 3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy. 
 
 ### Why build KNN from scratch?
 For this project I wanted some non-standard functionality from the k-nearest neighbors model:
 1. To use weighted Euclidean distance (instead of Euclidean distance)
 2. To return the nearest neighbors (not just a prediction)
-There are work arounds that can be applied the to reproduce these effects from the typical stats libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself.
+There are work arounds that can be applied the to produce these effects from the typical statistics libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself.
 
 ### Why use a simple average to predict sales?
-It is common to predict sales using a distance weighted average (also known as a weighted KNN model). The most similar observations get a higher weight in calculating the predicted sales. I have found through experience that most end-users (without a math or CS background) prefer a simple arithmetic average that they can calculate themselves. There is more acceptance of weighting the features to calculate the distance between observations.
+It is common in machine learning to predict the target using a distance weighted average (also known as a weighted KNN model). The most similar observations get a higher weight in calculating the predicted sales. I have found through experience that most end-users (without a math or CS background) prefer a simple arithmetic average that they can validate themselves. There is more acceptance of weighting the features to calculate the distance between observations.
 
 ### Why these features and why three?
-In the industry it is more common to use four or five features. As more features are added, the variance of weighted average distance becomes reduced (decreasing the accuracy of the predictions). I used three features for three reasons:
+In the industry it is more common to use four or five features. As more features are added, the variance of weighted average distance becomes reduced (decreasing the accuracy of the predictions). I have used three features for three reasons:
 1. So that they could be displayed in a three-dimensional graph.
 2. To keep the model relatively simple and transparent.
 3. To avoid reducing the variance in distance.
 
-When selecting features care should be taken to use uncorrelated measures. If one of the features is highly correlated with another, it will increase the random variation (noise) of the data without adding to predictive power (signal). The [exploratory data analysis](#explore-the-data) in this project found that the features are not closely correlated with each other. The features chosen for the model (retail, income, and employment) are often found to be important predictors of retail store sales. In practical application additional factors would be considered, such as:
+When selecting features care should be taken to use uncorrelated measures. If one of the features is highly correlated with another it will increase the random variation (noise) of the data without adding to predictive power (signal). The [exploratory data analysis](#explore-the-data) in this project shows that the features are not closely correlated with each other. The features chosen for the model (retail, income, and employment) are often important predictors of retail store sales. In practical application additional factors would be considered, such as:
 * Mass (residential population or in-profile households, etc.)
 * Quality (demographics and psychographics)
-* Competition (counts, per capita, position)
+* Competition (counts, per capita, and/or relative position)
 * Site Attributes (store size, signage, co-tenants, etc.)
 
 ### Why use leave-one-out cross-validation?
@@ -331,7 +333,14 @@ Without optimizing the code, a single fit on a small sample (the `example_stores
 In order to make the model scalable, three major improvements have been made:
 
 #### 1. Lookup Tables Instead of Loops
-* A given store or site is only compared to stores within in its own density class and location type. A table of the sum of squares for each group of stores is generated. The sum of squares can then be adjusted for each store to get the relevant leave-one-out standard deviation by applying the following equation to the groups sum of squares: (ss - (n/(n-1)) * c**2).
+* A given store or site is only compared to stores within in its own density class and location type. A table of the sum of squares for each group of stores is generated. The sum of squares can then be adjusted for each store to get the relevant leave-one-out standard deviation by applying the following equation to the groups sum of squares:
+
+$$
+SS_{-i} = SS - \frac{n}{n-1} \ c_i^2
+$$
+
+where: $c_i$ is the store's centered value
+
 * For each store in a peer group, a table of scaled distances to each other store is created for each feature. Then the weights can be applied to each of these distances through a simple matrix multiplication.
 * The distance of a store to itself is set to infinity. So the store won't be chosen as a nearest neighbor, instead of filtering with a conditional statement,
 
@@ -343,6 +352,7 @@ In order to make the model scalable, three major improvements have been made:
 #### 3. Vectorized Distance Calculations
 * In order to calculate the distance of a store to all of the other stores in its group, NumPy broadcasting is used rather than a `for` loop.
 
+Prior to optimization, tuning the parameters would take about 6.5 minutes. After optimization the same process now takes 2.5 seconds, am improvement of about 150x. 
 
 ---
 
