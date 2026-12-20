@@ -339,7 +339,7 @@ $$
 SS_{-i} = SS - \frac{n}{n-1} \ c_i^2
 $$
 
-where: $c_i$ is the store's centered value:
+&nbsp;&nbsp;&nbsp;&nbsp;where: $c_{i}$ is the store's centered value:
 
 $$
 c_i = x_i - \bar{x}
