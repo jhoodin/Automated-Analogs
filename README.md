@@ -59,7 +59,7 @@ Urban and suburban stores draw customers from different trade area extents. To r
 
 ### Standardization
 
-Within the candidate pool (j), each feature is converted to a z-score using the pool's mean and population standard deviation. 
+Within the candidate pool where i is the store and j is the feature, each feature is converted to a z-score using the pool's mean and population standard deviation. 
 
 $$
 z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}
@@ -72,7 +72,7 @@ The site being predicted is scaled with the same values. Without this step, inco
 The distance between a site *a* and a comparable store *b* is
 
 $$
-d(a, b) = \sqrt{\sum_{i=1}^{3} w_i \,(a_i - b_i)^2}
+d(a, b) = \sqrt{\sum_{j=1}^{3} w_j \,(a_j - b_j)^2}
 $$
 
 A larger weight makes a feature count more when deciding which stores are "similar". The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important.The weights default to the values in `knn_parameters.py`. These weights, along with the default number of analog stores, are based on the results of the tuning process discussed [below](#tune-the-weights-and-analog-count):
@@ -90,7 +90,7 @@ The predicted sales figure is the [simple](#why-use-a-simple-average-to-predict-
 
 ### Evaluation
 
-When predicting existing stores, each store is **excluded from its own candidate pool**. That makes the in-sample results behave like [leave-one-out cross-validation](#why-use-leave-one-out-cross-validation), so the error statistics are an honest estimate of how the model would do on a site it has never seen.
+When predicting existing stores, each store is **excluded from its own candidate pool**. That makes the in-sample results behave like [leave-one-out cross-validation](#why-use-leave-one-out-cross-validation), so the error statistics are a fair estimate for a site the model has never seen, though somewhat optimistic once the parameters are tuned on the same errors.
 
 `show_error()` reports:
 
