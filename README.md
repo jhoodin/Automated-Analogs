@@ -356,6 +356,8 @@ Go back to Evaluation [here](#evaluation)
 * **Correlations:** The bivariate correaltions of features with sales and with each other have mixed significance. 
 * **Partial correlations:** After controlling for the other features, all three features are positively and significantly related to sales in each of the four store partitions. Each feature contributes distinct information, which supports including all three in the KNN model.
 
+Go back to Explore the Data [here](#explore-the-data)
+
 ### Is the model scalable?
 In short yes, the model is scalable. 
 
