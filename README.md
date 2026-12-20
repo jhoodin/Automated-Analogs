@@ -72,7 +72,7 @@ The site being predicted is scaled with the same values. Without this step, inco
 The distance between a site *a* and a comparable store *b* is
 
 $$
-d(a, b) = \sqrt{\sum_{j=1}^{3} w_j \(a_j - b_j)^2}
+d(a, b) = \sqrt{\sum_{j=1}^{3} w_j (a_j - b_j)^2}
 $$
 
 A larger weight makes a feature count more when deciding which stores are "similar". The weights do **not** need to add up to 1 for a given density class. Only their relative magnitude is important.The weights default to the values in `knn_parameters.py`. These weights, along with the default number of analog stores, are based on the results of the tuning process discussed [below](#tune-the-weights-and-analog-count):
