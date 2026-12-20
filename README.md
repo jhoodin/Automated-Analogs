@@ -358,7 +358,7 @@ c_i = x_i - \bar{x}
 $$
 
 * For each store in a peer group, a table of scaled distances to each other store is created for each feature. Then the weights can be applied to each of these distances through a simple matrix multiplication.
-* The distance of a store to itself is set to infinity. So the store won't be chosen as a nearest neighbor, instead of filtering with a conditional statement,
+* The distance of a store to itself is set to infinity so that the store won't be chosen as a nearest neighbor. This is computationally less expensive than filtering with a conditional statement,
 
 #### 2. Simplified Calculations
 * Distances are only calculated on observations that are standardized with the same mean and standard deviation. So, the difference can be simplified to remove the mean:
