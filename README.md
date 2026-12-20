@@ -16,7 +16,7 @@ Analog-based sales forecasting for retail sites, built on a k-nearest neighbors 
 
 ## Project Overview
 
-In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that are most similar to it and assuming the new site will perform like them. Analog forecasting is old-fashioned and simple but effective. Over the last decade retail sales forecasting has moved towards more complex and opaque model types (random forests, neural networks, agentic AI, etc.). But for the deal-makers and executives involved in the decision making process, simplicity and transparency are desirable. There is a demand for simple and intuitive sales models (like analog forecasting) to be run along side the more modern models. This project automates the process of analog forecasting. For any site, it:
+In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that are most similar to it and assuming the new site will perform like them. Analog forecasting is old-fashioned and simple but effective. Over the last decade retail sales forecasting has moved towards more complex and opaque model types (random forests, neural networks, agentic AI, etc.). But for the deal-makers and executives involved in the decision-making process, simplicity and transparency are desirable. There is a demand for simple and intuitive sales models (like analog forecasting) to be run alongside the more modern models. This project automates the process of analog forecasting. For any site, it:
 
 1. Narrows the store base to comparable stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
 2. Standardizes relevant features (in this case **retail density**, **median household income** and **employment**) so they are on the same scale.
@@ -28,7 +28,7 @@ In retail real estate, **analog forecasting** is a method of predicting sales fo
 I have included functionality to:
 * Report model accuracy
 * Tune the feature weights and number of analogs
-* Plot a new site along with its analogs in three-dimensions.
+* Plot a new site along with its analogs in three dimensions.
 * Create a simulated dataset.
 
 > **Note:** All data in this repository is **simulated**. No real store, sales or location data is included.
@@ -43,11 +43,11 @@ I have included functionality to:
 
 Retail environments vary drastically, so it doesn't make sense to compare a site to all the stores in a network. If we consider a potential store site in a mall in the suburbs of Chicago, it would not make logical sense to compare it to an existing store on Fifth Avenue in Manhattan. In the database (`example_stores.csv`), stores are assigned either an urban or suburban density environment and either a street retail or shopping center location type. A site is only ever compared to stores with the same location type **and** density class.
 
-> **Note:** Partitioning the stores in this way reduces the effective sample size for a given site to only those stores that are a match. In this database used for this project, the sample size is reduced from 80 total stores to 20 comparable stores. 
+> **Note:** Partitioning the stores in this way reduces the effective sample size for a given site to only those stores that are a match. In the database used for this project, the sample size is reduced from 80 total stores to 20 comparable stores. 
 
 ### Feature Selection
 
-The [selection](#why-these-features-and-why-three) of features to predict store performance is an extensive typic and is outside of the scope of this project. For the sake of simplicity I have selected [three](#why-these-features-and-why-three) features measuring retail density, income, and employment. 
+The [selection](#why-these-features-and-why-three) of features to predict store performance is an extensive topic and is outside of the scope of this project. For the sake of simplicity I have selected [three](#why-these-features-and-why-three) features measuring retail density, income, and employment. 
 
 Urban and suburban stores draw customers from different trade area extents. To reflect this difference, varying radii are used for the features in each density environment:
 
@@ -108,7 +108,7 @@ When predicting existing stores, each store is **excluded from its own candidate
 Open `explore_data.ipynb` in Jupyter. It includes:
 
 - Box plots of every feature and of sales, split by location type and density class
-- Bivariate and partial correaltion heatmaps of sales and the model features for each density class and location type
+- Bivariate and partial correlation heatmaps of sales and the model features for each density class and location type
 - Pair plots (scatter, KDE and histograms) by location type
 
 The [findings of the EDA](#what-are-the-results-of-the-eda) support both the segmentation of stores into groups and the selection of the chosen features.
@@ -121,14 +121,14 @@ The [findings of the EDA](#what-are-the-results-of-the-eda) support both the seg
 python tune_params.py
 ```
 
-The script runs a brute force grid search over combinations of the following:
+The script runs a brute-force grid search over combinations of the following:
 
 - **Analog count:** from 1 to 5
 - **Each feature weight:** 0.2 to 0.7 in steps of 0.1
 
 Because each site is only compared with stores in its own density class, the urban and suburban weights don't affect each other's predictions. The script takes advantage of this by searching each class's weight grid separately (holding the other class at its defaults), which is much faster than searching every combination of all six weights together. For each analog count it then combines the best set of weights and keeps the count with the lowest overall RMSE.
 
-Grid search is computationally taxing and the code was refactored to improve efficiency and [scalability](#is-the-model-scalable?).
+Grid search is computationally taxing and the code was refactored to improve efficiency and [scalability](#is-the-model-scalable).
 
 The following figures are generated to illustrate the improvements gained by the tuned parameters relative to the other values:
 
@@ -247,8 +247,8 @@ The weights do **not** need to add up to 1 for a given density class. Only their
 | `store_simulation.py` | Generates a synthetic store dataset with known relationships between features and sales. |
 | `explore_data.ipynb` | Exploratory data analysis: box plots, correlation heatmaps and pair plots by density class and location type. |
 | `example_stores.csv` | Sample dataset of 80 simulated stores (20 in each location type × density class group). |
-| `new_site1.csv` | Example new site to so a new-site prediction can be produced (urban street retail). |
-| `new_site2.csv` | Example new site to so a new-site prediction can be produced (suburban shopping center). |
+| `new_site1.csv` | Example new site so that a new-site prediction can be produced (urban street retail). |
+| `new_site2.csv` | Example new site so that a new-site prediction can be produced (suburban shopping center). |
 
 ---
 
@@ -299,9 +299,9 @@ To use your own features or trade-area definitions, change the column names and 
 ### What is special about this project?
 
 I have worked in location choice modeling for over 20 years and in my opinion there are three things that make this project special:
-1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Furthermode, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
-2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set by either consessus or based on bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
-3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy.
+1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Furthermore, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
+2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set by either consensus or based on bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
+3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy.
 
 Go back to the top [here](#table-of-contents)
 
@@ -309,7 +309,8 @@ Go back to the top [here](#table-of-contents)
 For this project I wanted some non-standard functionality from the k-nearest neighbors model:
 1. To use weighted Euclidean distance (instead of Euclidean distance)
 2. To return the nearest neighbors (not just a prediction)
-There are work arounds that can be applied the to produce these effects from the typical statistics libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself.
+
+There are workarounds that can be applied the to produce these effects from the typical statistics libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself.
 
 Go back to the top [here](#table-of-contents)
 
@@ -333,19 +334,19 @@ It is common in machine learning to predict the target using a distance weighted
 Go back to Prediction [here](#prediction)
 
 ### Why use leave-one-out cross-validation?
-I have elected use leave-one-out cross-validation because I think that in this case, the pros outweigh the cons. 
+I have elected to use leave-one-out cross-validation because I think that in this case, the pros outweigh the cons. 
 
 #### Pros:
-1. A observation should never be included as a potential nearest neighbor, especially if the count of the count of nearest neighbors is low (k=3 for example). The distance to itself would always be zero, and so it would always be selected and error would be ***drastically*** underestimated.
-2. The candidate pools are small. Because the analogs are only selected from stores with matching density class and location type, each group only has 20 stores. Using a cross-validation method like k-folds or a hold-out set would reduce the count to 16 instead of 19. This would generate overly pessimistic error estimates. 
-3. The results are stable. Because leave-one-out cross-validation has no randomization the same data will always produce the same error and the same tuning results. The randomization used in other cross-validation methods would produce differing results each pass and would require repeated passes. Because of the low counts mentioned in 1. above, the sparce data would produce volatile results.
+1. An observation should never be included as a potential nearest neighbor, especially if the count of nearest neighbors is low (k=3 for example). The distance to itself would always be zero, and so it would always be selected and error would be ***drastically*** underestimated.
+2. The candidate pools are small. Because the analogs are only selected from stores with matching density class and location type, each group only has 20 stores. Using a cross-validation method like k-fold or a hold-out set would reduce the count to 16 instead of 19. This would generate overly pessimistic error estimates. 
+3. The results are stable. Because leave-one-out cross-validation has no randomization the same data will always produce the same error and the same tuning results. The randomization used in other cross-validation methods would produce differing results each pass and would require repeated passes. Because of the low counts mentioned in 1. above, the sparse data would produce volatile results.
 
 #### Cons:
 1. The error after tuning is too optimistic. With only 80 stores, part of the "best" result is luck: the winning weights fit these particular stores.
 
-The importance of the single con should not be underestimated. A possible solution would be to use k-folds cross-validation for the rest of the potential analogs after holing out the store from its own analogs. This maintains the benefit of pro 1 and alleviates con 1. However, the error estimates would be overly pessimistic and volatile (per pros 2 and 3). 
+The importance of the single con should not be underestimated. A possible solution would be to use k-fold cross-validation for the rest of the potential analogs after holding out the store from its own analogs. This maintains the benefit of pro 1 and alleviates con 1. However, the error estimates would be overly pessimistic and volatile (per pros 2 and 3). 
 
-> **Note:** In retail sales forecasting it very common to have candidate pools this small (or smaller).
+> **Note:** In retail sales forecasting it is very common to have candidate pools this small (or smaller).
 
 Go back to Evaluation [here](#evaluation)
 
@@ -353,7 +354,7 @@ Go back to Evaluation [here](#evaluation)
 * **Data quality:** The dataset is made up of 80 stores, evenly split across density (urban/suburban) and location type (street retail/shopping center), 20 per segment, with no missing values.
 * **Segmentation:** The features differ sharply by density. Urban stores have about 3 times the nearby retail and about twice the employment, and lower income. Location types differ little within density groups, and sales are similar in all four segments.
 * **Radius choice:** The two radii for each feature are strongly correlated within density groups, so only one radius per feature is kept.
-* **Correlations:** The bivariate correaltions of features with sales and with each other have mixed significance. 
+* **Correlations:** The bivariate correlations of features with sales and with each other have mixed significance. 
 * **Partial correlations:** After controlling for the other features, all three features are positively and significantly related to sales in each of the four store partitions. Each feature contributes distinct information, which supports including all three in the KNN model.
 
 Go back to Explore the Data [here](#explore-the-data)
@@ -361,12 +362,12 @@ Go back to Explore the Data [here](#explore-the-data)
 ### Is the model scalable?
 In short yes, the model is scalable. 
 
-Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example), would not be very demanding. As the sample size grows however, the number of calculations grow geometrically. If the model is fit many times for the purposes of parameter tuning, the memory requirements quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
+Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example), would not be very demanding. As the sample size grows however, the number of calculations grows geometrically. If the model is fit many times for the purposes of parameter tuning, the memory requirements quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
 
 In order to make the model scalable, three major improvements have been made:
 
 #### 1. Lookup Tables Instead of Loops
-* A given store or site is only compared to stores within in its own density class and location type. A table of the sum of squares for each group of stores is generated. The sum of squares can then be adjusted for each store to get the relevant leave-one-out standard deviation by applying the following equation to the groups sum of squares:
+* A given store or site is only compared to stores within its own density class and location type. A table of the sum of squares for each group of stores is generated. The sum of squares can then be adjusted for each store to get the relevant leave-one-out standard deviation by applying the following equation to the group's sum of squares:
 
 $$
 SS_{-i} = SS - \frac{n}{n-1} \ c_i^2
@@ -379,7 +380,7 @@ c_i = x_i - \bar{x}
 $$
 
 * For each store in a peer group, a table of scaled distances to each other store is created for each feature. Then the weights can be applied to each of these distances through a simple matrix multiplication.
-* The distance of a store to itself is set to infinity so that the store won't be chosen as a nearest neighbor. This is computationally less expensive than filtering with a conditional statement,
+* The distance of a store to itself is set to infinity so that the store won't be chosen as a nearest neighbor. This is computationally less expensive than filtering with a conditional statement.
 
 #### 2. Simplified Calculations
 * Distances are only calculated on observations that are standardized with the same mean and standard deviation. So, the difference can be simplified to remove the mean:
