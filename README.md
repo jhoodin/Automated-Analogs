@@ -16,7 +16,7 @@ Analog-based sales forecasting for retail sites, built on a k-nearest neighbors 
 
 ## Project Overview
 
-In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that are most similar to it and assuming the new site will perform like them. Analog forecasting is old-fashioned and simple but effective. Over the last decade retail sales forecasting has moved towards more complex and opaque model types (random forests, neural networks, agentic AI, etc.). But for the deal-makers and executives involved in the decision-making process, simplicity and transparency are desirable. There is a demand for simple and intuitive sales models (like analog forecasting) to be run alongside the more modern models. This project automates the process of analog forecasting. For any site, it:
+In retail real estate, **analog forecasting** is a method of predicting sales for a proposed site by finding the existing stores that are most similar to it and assuming the new site will perform like them. Analog forecasting is old-fashioned and simple but effective. Over the last decade retail sales forecasting has moved towards more complex and opaque model types (random forests, neural networks, etc.). But for the deal-makers and executives involved in the decision-making process, simplicity and transparency are desirable. There is a demand for simple and intuitive sales models (like analog forecasting) to be run alongside the more modern models. This project automates the process of analog forecasting. For any site, it:
 
 1. Narrows the store base to comparable stores: the same **location type** (street retail or shopping center) and **density class** (urban or suburban).
 2. Standardizes relevant features (in this case **retail density**, **median household income** and **employment**) so they are on the same scale.
@@ -109,7 +109,7 @@ Open `explore_data.ipynb` in Jupyter. It includes:
 
 - Box plots of every feature and of sales, split by location type and density class
 - Bivariate and partial correlation heatmaps of sales and the model features for each density class and location type
-- Pair plots (scatter, KDE and histograms) by location type
+- Pair Grids (scatter, KDE and histograms) by location type
 
 The [findings of the EDA](#what-are-the-results-of-the-eda) support both the segmentation of stores into groups and the selection of the chosen features.
 
@@ -300,7 +300,7 @@ To use your own features or trade-area definitions, change the column names and 
 ### What is special about this project?
 
 I have worked in location choice modeling for over 20 years and in my opinion there are three things that make this project special:
-1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have never seen KNN depicted in more than two dimensions. Furthermore, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
+1. **The k-nearest neighbors model is presented as a graph in three-dimensional space.** I have rarely seen KNN depicted in more than two dimensions. Furthermore, I have never seen the results of analog forecasting presented graphically at all (in two or three dimensions).
 2. **There is an automated method of tuning the feature weights.** The weights for analog forecast features are usually set either by consensus or by bivariate correlations with sales. I have never seen the weights or analog count optimized to minimize error.
 3. **The sample data generation code is included.** I purposefully included the code to generate sample data so that a user can change the sample size, noise, and underlying relationships - and then see how those changes impact the tuning of the parameters and the resulting model accuracy.
 
@@ -309,7 +309,7 @@ Go back to the top [here](#table-of-contents)
 ### Why build KNN from scratch?
 For this project I wanted some non-standard functionality from the k-nearest neighbors model:
 1. To use weighted Euclidean distance (instead of Euclidean distance)
-2. To return the nearest neighbors (not just a prediction)
+2. To make it simpler to get the neighbors and predictions together
 
 There are workarounds that can be applied the to produce these effects from the typical statistics libraries (for example in scikit-learn, the Minkowski metric can be used with a vector of weights), but I decided that it would be simple enough to code it up myself.
 
@@ -335,17 +335,16 @@ It is common in machine learning to predict the target using a distance weighted
 Go back to Prediction [here](#prediction)
 
 ### Why use leave-one-out cross-validation?
-I have elected to use leave-one-out cross-validation because I think that in this case, the pros outweigh the cons. 
+Cross-validation is required when assessing a k-nearest neighbors model because observation should never be included as a potential nearest neighbor, especially if the count of nearest neighbors is low (k=3 for example). The distance to itself would always be zero, and so it would always be selected and error would be ***drastically*** underestimated. I have elected to use leave-one-out cross-validation because I think that in this case, the pros outweigh the cons. 
 
 #### Pros:
-1. An observation should never be included as a potential nearest neighbor, especially if the count of nearest neighbors is low (k=3 for example). The distance to itself would always be zero, and so it would always be selected and error would be ***drastically*** underestimated.
-2. The candidate pools are small. Because the analogs are only selected from stores with matching density class and location type, each group only has 20 stores. Using a cross-validation method like k-fold or a hold-out set would reduce the count to 16 instead of 19. This would generate overly pessimistic error estimates. 
-3. The results are stable. Because leave-one-out cross-validation has no randomization the same data will always produce the same error and the same tuning results. The randomization used in other cross-validation methods would produce differing results each pass and would require repeated passes. Because of the low counts mentioned in 1. above, the sparse data would produce volatile results.
+1. The candidate pools are small. Because the analogs are only selected from stores with matching density class and location type, each group only has 20 stores. Using a cross-validation method like k-fold or a hold-out set would reduce the count beyond the 19 resulting from leave-one-out cross-validation. This would generate overly pessimistic error estimates. 
+2. The results are stable. Because leave-one-out cross-validation has no randomization the same data will always produce the same error and the same tuning results. The randomization used in other cross-validation methods would produce differing results each pass and would require repeated passes. Because of the low counts mentioned in 1. above, the sparse data would produce volatile results.
 
 #### Cons:
 1. The error after tuning is too optimistic. With only 80 stores, part of the "best" result is luck: the winning weights fit these particular stores.
 
-The importance of the single con should not be underestimated. A possible solution would be to use k-fold cross-validation for the rest of the potential analogs after holding out the store from its own analogs. This maintains the benefit of pro 1 and alleviates con 1. However, the error estimates would be overly pessimistic and volatile (per pros 2 and 3). 
+The importance of the single con should not be underestimated. However, the error estimates would still be overly pessimistic and volatile. 
 
 > **Note:** In retail sales forecasting it is very common to have candidate pools this small (or smaller).
 
@@ -363,7 +362,7 @@ Go back to Explore the Data [here](#explore-the-data)
 ### Is the model scalable?
 In short yes, the model is scalable. 
 
-Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example) would not be very demanding. As the sample size grows however, the number of calculations grows geometrically. If the model is fit many times for the purposes of parameter tuning, the memory requirements quickly balloon out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
+Without optimizing the code, a single fit on a small sample (the `example_stores.csv` data set for example) would not be very demanding. As the sample size grows however, the number of calculations grows quadratically. If the model is fit many times for the purposes of parameter tuning, the run time quickly balloons out of control. For example, the grid search in `tune_params.py` evaluates |K| × 2 × |W|³ = 5 × 2 × 6³ = 2,160 fits, and each fit would run through the algorithm for each of the 80 stores totaling 172,800 predicted sales values.
 
 In order to make the model scalable, three major improvements have been made:
 
