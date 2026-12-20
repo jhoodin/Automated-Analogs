@@ -340,8 +340,11 @@ The importance of the single con should not be underestimated. A possible soluti
 > **Note:** In retail sales forecasting it very common to have candidate pools this small (or smaller).
 
 ### What are the results of the EDA?
-
-
+* **Data quality:** 80 stores, evenly split across density (urban/suburban) and location type (street retail/shopping center), 20 per segment, with no missing values.
+* **Segmentation:** The features differ sharply by density. Urban stores have about 3 times the nearby retail and about twice the employment, and lower income. Location types differ little within density groups, and sales are similar in all four segments.
+* **Radius choice:** The two radii for each feature are strongly correlated within density groups, so only one radius per feature is kept.
+* **Correlations:** The bivariate correaltions of features with sales and with each other have mixed significance. 
+* **Partial correlations:** After controlling for the other features, all three features are positively and significantly related to sales in every segment. Each feature contributes distinct information, which supports including all three in the KNN model.
 
 ### Is the model scalable?
 In short yes, the model is scalable. 
