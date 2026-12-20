@@ -323,7 +323,19 @@ When selecting features care should be taken to use uncorrelated measures. If on
 * Site Attributes (store size, signage, co-tenants, etc.)
 
 ### Why use leave-one-out cross-validation?
-Pass
+I have elected use leave-one-out cross-validation because I think that in this case, the pros outweigh the cons. 
+
+#### Pros:
+1. A observation should never be included as a potential nearest neighbor, especially if the count of the count of nearest neighbors is low (k=3 for example). The distance to itself would always be zero, and so it would always be selected and error would be ***drastically*** underestimated.
+2. The candidate pools are small. Because the analogs are only selected from stores with matching density class and location type, each group only has 20 stores. Using a cross-validation method like k-folds or a hold-out set would reduce the count to 16 instead of 19. This would generate overly pessimistic error estimates. 
+3. The results are stable. Because leave-one-out cross-validation has no randomization the same data will always produce the same error and the same tuning results. The randomization used in other cross-validation methods would produce differing results each pass and would require repeated passes. Because of the low counts mentioned in 1. above, the sparce data would produce volatile results.
+
+#### Cons:
+1. The error after tuning is too optimistic. With only 80 stores, part of the "best" result is luck: the winning weights fit these particular stores.
+
+The importance of the single con should not be underestimated. A possible solution would be to use k-folds cross-validation for the rest of the potential analogs after holing out the store from its own analogs. This maintains the benefit of pro 1 and alleviates con 1. However, the error estimates would be overly pessimistic and volatile (per pros 2 and 3). 
+
+> **Note:** In retail sales forecasting it very common to have candidate pools this small (or smaller).
 
 ### Is the model scalable?
 In short yes, the model is scalable. 
