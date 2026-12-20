@@ -190,9 +190,8 @@ class AutoAnalogs:
         behave like leave-one-out predictions. They are also kept in
         ``predicted_sales`` for use by ``show_error``.
 
-        NEW: predictions for all stores are computed at once by
-        ``_predict_all_loo`` and matched to ``X`` by ``store_id``. Results
-        are the same as calling ``_predict`` on each row, but much faster.
+        Predictions for all stores are computed at once by
+        ``_predict_all_loo`` and matched to ``X`` by ``store_id``.
 
         Parameters
         ----------
@@ -212,8 +211,8 @@ class AutoAnalogs:
         preds = np.empty(len(X))
         preds[known] = all_preds.loc[X.loc[known, 'store_id']].to_numpy()
 
-        # Any row whose store_id is not in the store data uses the
-        # original row-by-row method (this is used for new sites only)
+        # Any row whose store_id is not in the store data uses a
+        # row-by-row method (this is an edge case).
         for pos in np.flatnonzero(~known):
             preds[pos] = self._predict(X.iloc[pos])
 
@@ -222,7 +221,7 @@ class AutoAnalogs:
 
     def _predict(self, x):
         """
-        Predict sales for a single existing store.
+        Predict sales for a single location.
 
         Selects the feature columns and weights for the store's density
         class, builds a candidate pool of comparable stores (excluding the
