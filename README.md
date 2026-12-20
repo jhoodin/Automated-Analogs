@@ -111,7 +111,7 @@ Open `explore_data.ipynb` in Jupyter. It includes:
 - Bivariate and partial correaltion heatmaps of sales and the model features for each density class and location type
 - Pair plots (scatter, KDE and histograms) by location type
 
-The [findings of the EDA](#what-are-the-results-of-the-EDA) support both the segmentation of stores into groups and the selection of the chosen features.
+The [findings of the EDA](#what-are-the-results-of-the-eda) support both the segmentation of stores into groups and the selection of the chosen features.
 
 ![Alt text](https://github.com/jhoodin/Automated-Analogs/blob/6dd50366a482d218d17b4e567dd9f22d9f5784dc/images/pairplot.png)
 
@@ -318,7 +318,7 @@ In the industry it is more common to use four or five features. As more features
 2. To keep the model relatively simple and transparent.
 3. To avoid reducing the variance in distance.
 
-When selecting features care should be taken to use uncorrelated measures. If one of the features is highly correlated with another it will increase the random variation (noise) of the data without adding to predictive power (signal). The [exploratory data analysis](#explore-the-data) in this project shows that the features are not closely correlated with each other. The features chosen for the model (retail, income, and employment) are often important predictors of retail store sales. In practical application additional factors would be considered, such as:
+When selecting features care should be taken to use uncorrelated measures. If one of the features is highly correlated with another it will increase the random variation (noise) of the data without adding to predictive power (signal). The [exploratory data analysis](#what-are-the-results-of-the-eda) in this project shows that the features are not closely correlated with each other. The features chosen for the model (retail, income, and employment) are often important predictors of retail store sales. In practical application additional factors would be considered, such as:
 * Mass (residential population or in-profile households, etc.)
 * Quality (demographics and psychographics)
 * Competition (counts, per capita, and/or relative position)
