@@ -350,7 +350,11 @@ $$
 
 #### 2. Simplified Calculations
 * Distances are only calculated on observations that are standardized with the same mean and standard deviation. So, the difference can be simplified to remove the mean:
-    (x_i − mean)/sd − (x_j − mean)/sd = (x_i − x_j)/sd
+
+$$
+\frac{x_i - \mu}{\sigma} - \frac{x_j - \mu}{\sigma} = \frac{x_i - x_j}{\sigma}
+$$
+
 * When calculating Euclidean distance the square root is taken, however the rank of each distance is not changed if the square root is not taken. so that step can be skipped.
 
 #### 3. Vectorized Distance Calculations
