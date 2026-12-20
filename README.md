@@ -291,7 +291,7 @@ To use your own features or trade-area definitions, change the column names and 
 ## Possible Extensions
 
 - Allowing for the use of different weights depending on location type and not just density
-- Extension to than two density classes or location types
+- Expand to more than two density classes or location types
 - Predicting a batch of new sites in one call
 - Exploration of other methods of tuning, such as random search or successive halving
 
